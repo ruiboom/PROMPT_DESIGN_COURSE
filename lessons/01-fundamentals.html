@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lesson 1: Fundamentals of Prompt Design — Prompt Design Course</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <!-- Header -->
+  <header class="site-header">
+    <div class="logo"><a href="../index.html">Prompt Design Course</a></div>
+    <div class="header-controls">
+      <button class="btn-icon" id="sidebar-toggle" aria-label="Toggle sidebar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h18"/></svg>
+      </button>
+      <button class="btn-icon" id="theme-toggle" aria-label="Toggle theme">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="sidebar-section-title">Course</div>
+    <ul class="sidebar-nav">
+      <li><a href="../index.html" data-lesson="home"><span class="lesson-number">&bull;</span> Overview</a></li>
+      <li class="active"><a href="01-fundamentals.html" data-lesson="01"><span class="lesson-number">1</span> Fundamentals</a></li>
+      <li><a href="02-clarity-specificity.html" data-lesson="02"><span class="lesson-number">2</span> Clarity &amp; Specificity</a></li>
+      <li><a href="03-structured-prompts.html" data-lesson="03"><span class="lesson-number">3</span> Structured Prompts</a></li>
+      <li><a href="04-role-context.html" data-lesson="04"><span class="lesson-number">4</span> Role &amp; Context</a></li>
+      <li><a href="05-chain-of-thought.html" data-lesson="05"><span class="lesson-number">5</span> Chain of Thought</a></li>
+      <li><a href="06-few-shot-examples.html" data-lesson="06"><span class="lesson-number">6</span> Few-Shot Examples</a></li>
+      <li><a href="07-output-formatting.html" data-lesson="07"><span class="lesson-number">7</span> Output Formatting</a></li>
+      <li><a href="08-iteration-refinement.html" data-lesson="08"><span class="lesson-number">8</span> Iteration &amp; Refinement</a></li>
+      <li><a href="09-advanced-techniques.html" data-lesson="09"><span class="lesson-number">9</span> Advanced Techniques</a></li>
+      <li><a href="10-real-world-applications.html" data-lesson="10"><span class="lesson-number">10</span> Real-World Applications</a></li>
+    </ul>
+  </aside>
+
+  <main class="main-content">
+    <div class="lesson-progress"><div class="progress-fill"></div></div>
+    <div class="content-wrapper">
+      <article class="lesson-content">
+        <!-- LESSON HEADER -->
+        <div class="lesson-header">
+          <div class="lesson-label">Lesson 1</div>
+          <h1>Fundamentals of Prompt Design</h1>
+          <p class="lesson-description">Understand what prompts are, why prompt engineering matters, and learn the core components that make up an effective prompt.</p>
+        </div>
+
+        <!-- SECTION: What Is a Prompt? -->
+        <h2>What Is a Prompt?</h2>
+
+        <p>A <strong>prompt</strong> is the entire input you send to a large language model (LLM). It is the text that tells the model what you want it to do. Every interaction you have with an LLM begins with a prompt, whether you realize it or not. When you type a question into ChatGPT, write an instruction for Claude, or send a request to an API, you are writing a prompt.</p>
+
+        <p>This is a broader concept than most people initially assume. A prompt is not just a single question or a short command. It is <em>everything</em> the model receives as input: your instructions, any context you provide, examples you include, documents you paste in, formatting guidelines you specify, and the constraints you set. All of it, taken together, forms the prompt.</p>
+
+        <p>It is important to distinguish prompts from traditional search engine queries. When you search on Google, you type in keywords: <code>best Italian restaurants near me</code>. The search engine matches those keywords against indexed pages and returns links. An LLM prompt works fundamentally differently. Instead of matching keywords, the model interprets your input as an instruction and generates a response from scratch. This means you can go far beyond keywords:</p>
+
+        <ul>
+          <li>Ask a direct question: <code>What causes ocean tides?</code></li>
+          <li>Give a command: <code>Write a professional email declining a meeting invitation.</code></li>
+          <li>Provide a document and ask for analysis: <code>Here is my essay. Identify the three weakest arguments and suggest improvements.</code></li>
+          <li>Set up a conversation with roles and context: <code>You are a patient math tutor. Explain fractions to a 10-year-old.</code></li>
+          <li>Combine data with instructions: <code>Here is a CSV of sales data. Summarize the top trends and format them as bullet points.</code></li>
+        </ul>
+
+        <p>The flexibility of prompts is what makes LLMs so powerful, but it is also what makes prompt design so important. Because the model will attempt to respond to whatever you give it, the quality and structure of your prompt directly determines the quality and usefulness of the output.</p>
+
+        <!-- SECTION: What Is Prompt Engineering? -->
+        <h2>What Is Prompt Engineering?</h2>
+
+        <p><strong>Prompt engineering</strong> is the practice of deliberately designing and refining your inputs to get the best possible outputs from an LLM. It is the skill of communicating effectively with AI models.</p>
+
+        <p>Think of it as both an art and a science. The "science" side involves understanding how models process text, testing different approaches systematically, and measuring which prompts produce better results. The "art" side involves developing an intuition for language, learning when to add detail and when to be concise, and knowing how to frame a request so the model interprets it the way you intend.</p>
+
+        <p>Why does prompt engineering matter? Because the exact same model, with the exact same training and capabilities, can produce wildly different results depending on how you prompt it. A vague prompt might give you a generic, unhelpful response. A well-crafted prompt can give you a response that is specific, accurate, well-organized, and immediately useful. The model's capabilities do not change between those two interactions. The only difference is how you asked.</p>
+
+        <p>This is true across every use case. Whether you are writing code, drafting marketing copy, analyzing data, brainstorming ideas, or building an application on top of an LLM API, your prompt is the lever that determines the quality of the output. Learning to write better prompts is one of the highest-leverage skills you can develop when working with AI.</p>
+
+        <div class="callout callout-tip">
+          <div class="callout-title">Key Mindset Shift</div>
+          <p>Think of yourself as a manager giving instructions to a new but very capable employee. This employee is intelligent, well-read, and eager to help, but they have no context about your specific situation, preferences, or goals. They will follow your instructions literally and to the best of their ability. The more clearly and completely you communicate what you need, the better the result will be. If you give vague instructions, you will get a vague response. If you give specific, well-structured instructions, you will get specific, well-structured output.</p>
+        </div>
+
+        <!-- SECTION: How LLMs Interpret Your Prompts -->
+        <h2>How LLMs Interpret Your Prompts</h2>
+
+        <p>To write effective prompts, it helps to understand a bit about how LLMs actually work under the hood. At their core, LLMs are <strong>next-token predictors</strong>. When you send a prompt, the model reads your input and then predicts the most likely next word (or token), then uses that word plus your input to predict the word after that, and so on, generating text one token at a time.</p>
+
+        <p>This means the model is not "thinking" about your question, "understanding" your intent, or "reasoning" through a problem the way a human would. It is following statistical patterns learned during training. It has seen billions of examples of text and learned which words tend to follow which other words in various contexts. When your prompt looks like a question from a textbook, the model generates text that follows the patterns of textbook answers. When your prompt looks like a casual conversation, the model generates casual conversational text.</p>
+
+        <p>This has a critical implication for prompt design: <strong>the model responds to what you write, not what you mean</strong>. If your prompt is ambiguous, the model will not ask for clarification. It will pick whichever interpretation seems most statistically likely and run with it. If your prompt is missing important context, the model will fill in the gaps with its best guess, which might be wrong.</p>
+
+        <p>The good news is that this same mechanism works in your favor when you write clear, specific prompts. Specificity narrows the prediction space. When you tell the model exactly what you want, you guide it down a much more focused prediction path, making it far more likely to produce the output you actually need. Vague prompts leave the model with too many plausible paths to follow. Specific prompts collapse those possibilities down to the ones you care about.</p>
+
+        <p>Consider the difference: if you write <code>Tell me about dogs</code>, the model could go in hundreds of directions: dog breeds, dog care, the history of domestication, dogs in literature, famous dogs, dog training tips, and so on. But if you write <code>List the five most popular dog breeds in the United States as of 2024, and for each breed, provide their typical temperament and size range</code>, you have eliminated nearly all of those other paths and pointed the model directly at the information you want.</p>
+
+        <!-- BEFORE/AFTER COMPARISON -->
+        <h2>The Anatomy of an Effective Prompt</h2>
+
+        <p>Effective prompts tend to share a common structure, even if the specific elements vary depending on the task. Here are the five key components you should be aware of:</p>
+
+        <ol>
+          <li><strong>Task / Instruction</strong> &mdash; What you want the model to do. This is the core of every prompt. Use a clear verb: "Write," "Analyze," "List," "Compare," "Explain."</li>
+          <li><strong>Context</strong> &mdash; Background information that helps the model understand the situation. Who is the audience? What is the purpose? What does the model need to know?</li>
+          <li><strong>Input Data</strong> &mdash; Any specific data, text, or content the model should work with. This could be a document to summarize, a code snippet to debug, or a dataset to analyze.</li>
+          <li><strong>Output Format</strong> &mdash; How you want the response structured. Bullet points? A numbered list? A table? A specific word count? JSON? Specify it.</li>
+          <li><strong>Constraints</strong> &mdash; Rules, limitations, or boundaries. What should the model avoid? What tone should it use? Are there length limits?</li>
+        </ol>
+
+        <p>Not every prompt needs all five components. A simple question might only need the task. But for complex requests, deliberately including each relevant component will dramatically improve your results.</p>
+
+        <p>Here is a well-structured prompt with each component labeled:</p>
+
+        <!-- CODE BLOCK: Labeled prompt example -->
+        <div class="code-block">
+          <div class="code-block-header">
+            <span class="label">Well-Structured Prompt with Labeled Components</span>
+            <button class="btn-copy">Copy</button>
+          </div>
+          <pre><code>## Task / Instruction
+Write a product description for an e-commerce website.
+
+## Context
+The product is a hand-crafted ceramic coffee mug sold by a small
+artisan studio. The target audience is young professionals aged
+25-35 who value sustainability and unique design.
+
+## Input Data
+- Product: 12oz ceramic mug with speckled glaze
+- Colors available: Desert Sand, Ocean Blue, Forest Green
+- Price: $38
+- Handmade in Portland, Oregon
+- Dishwasher and microwave safe
+
+## Output Format
+Write exactly 3 paragraphs:
+1. An attention-grabbing opening line and product overview
+2. Details about craftsmanship and materials
+3. Practical details (size, care instructions, available colors)
+
+## Constraints
+- Tone: Warm and authentic, not salesy or corporate
+- Length: 120-180 words total
+- Do not use exclamation marks
+- Do not use the word "unique"</code></pre>
+        </div>
+
+        <p>Notice how each section gives the model something specific to work with. The task is unambiguous. The context tells the model who it is writing for and why. The input data gives it facts to work from. The output format prevents the model from choosing its own structure. And the constraints keep the tone and style aligned with what you actually want.</p>
+
+        <p>Now compare that to what most people would actually write:</p>
+
+        <!-- COMPARISON: Vague vs. Clear -->
+        <div class="comparison">
+          <div class="comparison-side before">
+            <div class="comparison-label">Vague Prompt</div>
+            <pre>Tell me about dogs.</pre>
+          </div>
+          <div class="comparison-side after">
+            <div class="comparison-label">Specific, Well-Structured Prompt</div>
+            <pre>List the 5 most popular dog breeds in the
+United States as of 2024. For each breed,
+provide:
+- Typical temperament (2-3 adjectives)
+- Size range (height and weight)
+- One common health concern
+
+Format the response as a numbered list.
+Keep each entry to 2-3 sentences maximum.</pre>
+          </div>
+        </div>
+
+        <p>The vague prompt on the left could produce almost anything. The model might write a 500-word essay about the history of dog domestication, or it might list random dog facts, or it might talk about dog training. You have no control over what you get. The specific prompt on the right tells the model exactly what information to include, how to structure it, and how long each entry should be. You are far more likely to get a response you can actually use.</p>
+
+        <div class="callout callout-note">
+          <div class="callout-title">Remember</div>
+          <p>You do not need to include all five components in every prompt. For simple questions, a clear instruction is often enough. But when your output is not what you expected, the fix is almost always to add one of these missing components: more context, a clearer format specification, or tighter constraints. Knowing the anatomy of a prompt gives you a diagnostic framework for improving any prompt that is not working.</p>
+        </div>
+
+        <!-- QUIZ -->
+        <h2>Check Your Understanding</h2>
+
+        <div class="quiz" data-answer="c">
+          <h4>Why does being specific in your prompt lead to better outputs from an LLM?</h4>
+          <ul class="quiz-options">
+            <li class="quiz-option">
+              <label><input type="radio" name="quiz1" value="a"> It makes the model try harder to give a good answer</label>
+            </li>
+            <li class="quiz-option">
+              <label><input type="radio" name="quiz1" value="b"> It activates a special "detailed mode" inside the model</label>
+            </li>
+            <li class="quiz-option">
+              <label><input type="radio" name="quiz1" value="c"> It guides the model down better prediction paths by narrowing the space of likely outputs</label>
+            </li>
+            <li class="quiz-option">
+              <label><input type="radio" name="quiz1" value="d"> It forces the model to search the internet for accurate information</label>
+            </li>
+          </ul>
+          <div class="quiz-feedback" data-correct="Correct! LLMs are next-token predictors. When you are specific, you constrain the prediction space so the model is far more likely to follow the path that leads to the output you actually want." data-incorrect="Not quite. Remember that LLMs work by predicting the next token based on statistical patterns. Think about how specificity changes which predictions the model makes."></div>
+        </div>
+
+        <!-- EXERCISE -->
+        <h2>Practice Exercise</h2>
+
+        <div class="exercise">
+          <div class="exercise-header">
+            <h3>Rewrite a Vague Prompt</h3>
+            <p>The prompt below is vague and underspecified. Rewrite it to be specific and well-structured, using the components you learned in this lesson (Task, Context, Input Data, Output Format, Constraints). Think about what information is missing and what assumptions the model would have to make.</p>
+          </div>
+          <div class="exercise-body">
+            <p><strong>Original vague prompt:</strong> <code>Help me with my presentation.</code></p>
+            <textarea class="exercise-area" id="exercise-1-rewrite" placeholder="Write your improved prompt here. Think about: What is the presentation about? Who is the audience? What kind of help do you need? What format should the output be in?"></textarea>
+          </div>
+          <div class="exercise-hint">
+            <button class="btn-hint">Show Hint</button>
+            <div class="hint-content">
+              <p>Ask yourself these questions to fill in the missing components:</p>
+              <ul>
+                <li><strong>Task:</strong> What specific kind of help do you need? An outline? Slide content? Speaker notes? A script?</li>
+                <li><strong>Context:</strong> What is the presentation about? Who is the audience? What is the setting (team meeting, conference, class)?</li>
+                <li><strong>Input Data:</strong> Do you already have a topic, key points, or data to include?</li>
+                <li><strong>Output Format:</strong> How should the response be structured? Number of slides? Bullet points per slide?</li>
+                <li><strong>Constraints:</strong> How long is the presentation? What tone is appropriate? Anything to avoid?</li>
+              </ul>
+            </div>
+          </div>
+          <div class="exercise-sample">
+            <button class="btn-sample">Show Sample Answer</button>
+            <div class="sample-content">
+              <pre><code>Create a 10-slide outline for a presentation about our company's
+Q3 2024 sales performance.
+
+Context: I am presenting to the executive leadership team (CEO,
+CFO, VP of Sales) at our quarterly business review. They are
+familiar with the business but have not seen the Q3 numbers yet.
+
+Key data to include:
+- Total Q3 revenue: $4.2M (up 15% from Q2)
+- Top-performing product line: Enterprise tier (62% of revenue)
+- New customer acquisition: 38 new accounts
+- Churn rate: 4.1% (down from 5.8% in Q2)
+- Regional breakdown: North America 70%, Europe 22%, APAC 8%
+
+Output format: For each slide, provide:
+1. A concise slide title
+2. 3-4 bullet points of content
+3. A suggestion for a supporting visual (chart type, diagram, etc.)
+
+Constraints:
+- Tone: Professional and data-driven, but highlight wins
+- Lead with the strongest results first
+- Include one slide dedicated to areas for improvement
+- End with a clear set of Q4 goals
+- Avoid jargon that non-sales team members would not understand</code></pre>
+              <p>Notice how this prompt transforms a five-word request into a comprehensive brief. The model now knows exactly what to produce, who the audience is, what data to work with, how to format the output, and what boundaries to stay within. This is the difference between hoping for a useful response and designing one.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- BOTTOM NAV -->
+        <div class="lesson-nav">
+          <a href="../index.html" class="nav-prev">&larr; Previous: Overview</a>
+          <button class="btn-complete" data-lesson="01">Mark Complete</button>
+          <a href="02-clarity-specificity.html" class="nav-next">Next: Clarity &amp; Specificity &rarr;</a>
+        </div>
+      </article>
+    </div>
+  </main>
+  <script src="../js/main.js"></script>
+</body>
+</html>

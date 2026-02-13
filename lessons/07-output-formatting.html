@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lesson 7: Output Formatting — Prompt Design Course</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="logo"><a href="../index.html">Prompt Design Course</a></div>
+    <div class="header-controls">
+      <button class="btn-icon" id="sidebar-toggle" aria-label="Toggle sidebar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h18"/></svg></button>
+      <button class="btn-icon" id="theme-toggle" aria-label="Toggle theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></button>
+    </div>
+  </header>
+
+  <aside class="sidebar">
+    <div class="sidebar-section-title">Course</div>
+    <ul class="sidebar-nav">
+      <li><a href="../index.html" data-lesson="home"><span class="lesson-number">&bull;</span> Overview</a></li>
+      <li><a href="01-fundamentals.html" data-lesson="01"><span class="lesson-number">1</span> Fundamentals</a></li>
+      <li><a href="02-clarity-specificity.html" data-lesson="02"><span class="lesson-number">2</span> Clarity &amp; Specificity</a></li>
+      <li><a href="03-structured-prompts.html" data-lesson="03"><span class="lesson-number">3</span> Structured Prompts</a></li>
+      <li><a href="04-role-context.html" data-lesson="04"><span class="lesson-number">4</span> Role &amp; Context</a></li>
+      <li><a href="05-chain-of-thought.html" data-lesson="05"><span class="lesson-number">5</span> Chain of Thought</a></li>
+      <li><a href="06-few-shot-examples.html" data-lesson="06"><span class="lesson-number">6</span> Few-Shot Examples</a></li>
+      <li><a href="07-output-formatting.html" data-lesson="07"><span class="lesson-number">7</span> Output Formatting</a></li>
+      <li><a href="08-iteration-refinement.html" data-lesson="08"><span class="lesson-number">8</span> Iteration &amp; Refinement</a></li>
+      <li><a href="09-advanced-techniques.html" data-lesson="09"><span class="lesson-number">9</span> Advanced Techniques</a></li>
+      <li><a href="10-real-world-applications.html" data-lesson="10"><span class="lesson-number">10</span> Real-World Applications</a></li>
+    </ul>
+  </aside>
+
+  <main class="main-content">
+    <div class="lesson-progress"><div class="progress-fill"></div></div>
+    <div class="content-wrapper">
+      <article class="lesson-content">
+        <div class="lesson-header">
+          <div class="lesson-label">Lesson 7</div>
+          <h1>Output Formatting</h1>
+          <p class="lesson-description">How to control the structure, format, and schema of model outputs — from JSON to tables to code.</p>
+        </div>
+
+        <!-- ============================================ -->
+        <!-- SECTION: Why Output Format Matters           -->
+        <!-- ============================================ -->
+        <section>
+          <h2>Why Output Format Matters</h2>
+
+          <p>Every prompt produces an output, but not every output is immediately <em>usable</em>. If you are building an application that processes model responses programmatically, you need the output in a parseable format — JSON, CSV, XML, or another structured schema your code can consume. A free-form paragraph of text, no matter how accurate, is essentially worthless if your pipeline expects a JSON object.</p>
+
+          <p>Even when the output is meant for human eyes rather than a parser, structure dramatically improves readability. A wall of prose describing ten items is harder to scan than a numbered list or a neatly formatted table. Readers absorb structured information faster, find specific details more quickly, and retain the content better.</p>
+
+          <p>The key insight is that language models default to conversational prose. If you ask "What are some good hiking trails in Colorado?" you will get a few paragraphs of flowing text. If you instead ask "List the top 5 hiking trails in Colorado as a numbered list with trail name, difficulty, and distance," you get something far more actionable. The model is perfectly capable of producing structured output — but only if you tell it exactly what structure you want.</p>
+
+          <p>Unstructured output also creates problems downstream. If you are feeding one model's output into another system, ambiguous formatting leads to brittle parsing, edge-case failures, and silent data loss. Investing a few extra words in specifying your desired format saves hours of debugging later.</p>
+        </section>
+
+        <!-- ============================================ -->
+        <!-- SECTION: Requesting JSON Output              -->
+        <!-- ============================================ -->
+        <section>
+          <h2>Requesting JSON Output</h2>
+
+          <p>JSON is the most common structured format for programmatic use. To get clean JSON from a model, you need to do more than simply say "give me JSON." You should provide the exact schema you expect, including field names, data types, and an example of the completed structure.</p>
+
+          <div class="code-block">
+            <div class="code-block-header">
+              <span class="label">Prompt: Requesting JSON with a specific schema</span>
+              <button class="btn-copy">Copy</button>
+            </div>
+            <pre><code>Extract product information from the following text and return it
+as a JSON object. Use exactly this schema:
+
+{
+  "name": "string — the product name",
+  "price": number — price in USD,
+  "category": "string — one of: Electronics, Clothing, Home, Food, Other",
+  "in_stock": boolean,
+  "features": ["string array — list of key features"]
+}
+
+Respond with ONLY valid JSON. Do not include markdown code fences,
+explanations, or any other text outside the JSON object.
+
+Text: "The UltraComfort Pro ergonomic office chair features adjustable
+lumbar support, breathable mesh backing, and a 5-year warranty. It's
+currently available for $449.99 and ships within 2 business days."</code></pre>
+          </div>
+
+          <p>There are several common pitfalls to watch for when requesting JSON. Models frequently wrap their output in markdown code fences (&#96;&#96;&#96;json ... &#96;&#96;&#96;), which will break a naive <code>JSON.parse()</code> call. They also tend to add conversational preamble like "Here is the JSON:" or trailing commentary like "Let me know if you need anything else." Both of these corrupt the output if you are parsing it directly.</p>
+
+          <p>The most effective countermeasure is to be explicit: include the instruction "Respond with ONLY valid JSON, no other text" at the end of your prompt. This single sentence eliminates the majority of formatting issues. For additional reliability, you can also specify "Do not wrap the output in code fences."</p>
+
+          <div class="callout callout-tip">
+            <div class="callout-title">Tip</div>
+            <p>When requesting JSON, include an example of the exact structure you want. Models follow concrete examples better than abstract schema descriptions. Showing <code>{"name": "Example Product", "price": 29.99}</code> is more effective than writing "a field called name of type string and a field called price of type number."</p>
+          </div>
+        </section>
+
+        <!-- ============================================ -->
+        <!-- SECTION: Tables, Lists, and Structured Text  -->
+        <!-- ============================================ -->
+        <section>
+          <h2>Tables, Lists, and Structured Text</h2>
+
+          <p>Not every task calls for JSON. For human-readable output, markdown tables, bullet lists, and numbered steps are often more appropriate. The trick is to specify exactly which format you want, along with the details of its structure.</p>
+
+          <p><strong>Markdown tables</strong> work well when you need to compare items across several attributes. Specify the column headers explicitly so the model does not invent its own (which may not match what you need).</p>
+
+          <div class="code-block">
+            <div class="code-block-header">
+              <span class="label">Prompt: Requesting a markdown table</span>
+              <button class="btn-copy">Copy</button>
+            </div>
+            <pre><code>Compare the following three programming languages for web development.
+Present your response as a markdown table with these exact columns:
+
+| Language | Typing | Primary Use Case | Learning Curve | Ecosystem Size |
+
+Include one row for each language: Python, TypeScript, Go.
+Keep each cell to 10 words or fewer.</code></pre>
+          </div>
+
+          <p><strong>Bullet lists</strong> are ideal when you need a flat or nested collection of items. Specify the depth (single-level or nested) and the format (dashes, asterisks, or specific indentation). For example: "Use a two-level bullet list. Top-level items are category names. Sub-items are specific examples, each on its own line with a dash prefix."</p>
+
+          <p><strong>Numbered steps</strong> are the natural fit for procedures, workflows, or any sequential process. They signal order and priority in a way that bullet lists do not. When asking for numbered steps, you can also request that each step include a brief explanation, an estimated time, or a relevant tool or command.</p>
+
+          <p><strong>Combining formats</strong> is also valid. You might ask for a numbered list where each item contains a small table, or a response that starts with a summary paragraph followed by a detailed bullet breakdown. The model can handle mixed formats as long as you describe the overall structure clearly in your prompt.</p>
+        </section>
+
+        <!-- ============================================ -->
+        <!-- SECTION: Controlling Structure and Schema    -->
+        <!-- ============================================ -->
+        <section>
+          <h2>Controlling Structure and Schema</h2>
+
+          <p>When you need precise control over the shape of a response, go beyond requesting a general format and define the exact schema. This means specifying field names, data types, whether fields are required or optional, and how nested structures should be organized.</p>
+
+          <p><strong>Exact field names and types.</strong> Do not leave field naming to the model. If your downstream code expects <code>created_at</code>, the model might produce <code>createdAt</code>, <code>creation_date</code>, or <code>date_created</code> unless you specify the exact key. List every field explicitly, along with its expected type (string, number, boolean, array, object).</p>
+
+          <p><strong>Required vs. optional fields.</strong> If some fields should always be present and others only when relevant, say so. For example: "The fields name, category, and price are required. The field discount is optional and should be omitted (not set to null) if no discount applies."</p>
+
+          <p><strong>Nested objects and arrays.</strong> For complex data, describe the nesting explicitly. Instead of hoping the model will figure out the structure, write something like: "Each item in the 'orders' array should be an object with fields: order_id (string), items (array of objects with name and quantity), and total (number)."</p>
+
+          <p><strong>Providing a blank template.</strong> One of the most effective techniques is to give the model a skeleton to fill in. Provide the JSON structure with placeholder values, and instruct the model to replace the placeholders with real data. This removes all ambiguity about field names, nesting, and structure.</p>
+
+          <div class="callout callout-warning">
+            <div class="callout-title">Warning</div>
+            <p>If you need valid JSON for programmatic use, always validate the output. Models occasionally produce malformed JSON, especially with deeply nested structures. Common errors include trailing commas, unescaped special characters in strings, and mismatched brackets. Always wrap your parsing logic in error handling, and consider using a JSON repair library as a fallback.</p>
+          </div>
+        </section>
+
+        <!-- ============================================ -->
+        <!-- SECTION: Prefilling Responses                -->
+        <!-- ============================================ -->
+        <section>
+          <h2>Prefilling Responses</h2>
+
+          <p>When working with model APIs (as opposed to chat interfaces), many providers allow you to <strong>prefill</strong> the beginning of the assistant's response. This is one of the most powerful and underused techniques for controlling output format. By starting the assistant's message for it, you lock in the format from the very first character.</p>
+
+          <p>The most common application is forcing JSON output. If you set the assistant's prefill to <code>{</code>, the model will continue from that opening brace and produce a JSON object — without any preamble like "Sure! Here is the JSON:" that it would normally include. The response flows directly into the structured data.</p>
+
+          <div class="code-block">
+            <div class="code-block-header">
+              <span class="label">Prefill technique: Forcing JSON output via API</span>
+              <button class="btn-copy">Copy</button>
+            </div>
+            <pre><code># API request structure (pseudocode)
+
+messages = [
+  {
+    "role": "user",
+    "content": "Extract the person's name, age, and occupation from
+    this text: 'Dr. Sarah Chen, 42, is a marine biologist who has
+    spent two decades studying coral reef ecosystems.'"
+  },
+  {
+    "role": "assistant",
+    "content": "{"           # &lt;-- This is the prefill
+  }
+]
+
+# The model continues from "{" and produces:
+#   "name": "Sarah Chen",
+#   "age": 42,
+#   "occupation": "marine biologist"
+# }
+#
+# No preamble. No code fences. Just valid JSON.</code></pre>
+          </div>
+
+          <p>You can also prefill with other structural elements. Starting the response with a markdown header like <code>## Analysis\n\n</code> encourages the model to follow that heading style throughout. Starting with <code>1. </code> nudges the model into a numbered list. Starting with <code>| Column A | Column B |</code> triggers a table.</p>
+
+          <p>This technique is especially valuable when you need the output to be immediately parseable without any post-processing to strip away conversational text. It effectively removes the "here is the JSON you requested:" preamble that models are inclined to add, giving you clean, machine-ready output from the first token.</p>
+        </section>
+
+        <!-- ============================================ -->
+        <!-- COMPARISON: Format spec vs no format spec    -->
+        <!-- ============================================ -->
+        <section>
+          <h2>The Impact of Format Specification</h2>
+
+          <p>To see why explicit formatting instructions matter, compare these two approaches to the same request. On the left, a vague prompt with no format specification. On the right, the same intent expressed with clear structure requirements.</p>
+
+          <div class="comparison">
+            <div class="comparison-side before">
+              <div class="comparison-label">Without format specification</div>
+              <pre>Prompt: "List some recipes for a weeknight dinner."
+
+Output: "Sure! Here are some great weeknight dinner
+ideas. One option is a simple pasta aglio e olio,
+which comes together in about 15 minutes — just
+garlic, olive oil, chili flakes, and spaghetti.
+Another favorite is sheet pan chicken thighs with
+roasted vegetables; you can prep it in 10 minutes
+and let the oven do the rest for about 25 minutes.
+If you're in the mood for something lighter, a
+stir-fry with whatever vegetables you have on hand
+works great with rice or noodles. You could also
+try black bean tacos — just warm up some canned
+beans with spices, and top with salsa and cheese.
+Finally, a classic omelette with a side salad is
+always a solid fallback..."</pre>
+            </div>
+            <div class="comparison-side after">
+              <div class="comparison-label">With explicit format specification</div>
+              <pre>Prompt: "List 5 weeknight dinner recipes. For each,
+provide the information in this exact format:
+
+### [Recipe Name]
+- Time: [total minutes]
+- Difficulty: [Easy / Medium / Hard]
+- Ingredients: [comma-separated list of main items]
+- Summary: [1 sentence]"
+
+Output:
+### Pasta Aglio e Olio
+- Time: 15 minutes
+- Difficulty: Easy
+- Ingredients: spaghetti, garlic, olive oil, chili
+  flakes, parsley
+- Summary: A minimalist Italian classic built on
+  garlic and good olive oil.
+
+### Sheet Pan Chicken Thighs
+- Time: 35 minutes
+- Difficulty: Easy
+- Ingredients: chicken thighs, bell peppers,
+  zucchini, olive oil, seasoning
+- Summary: Season everything on one pan and let
+  the oven handle the rest.
+
+...</pre>
+            </div>
+          </div>
+
+          <p>The unformatted version buries useful details inside running prose. The formatted version gives each recipe a consistent, scannable structure. If you were building an application or even just reading on a phone screen, the difference in usability is significant.</p>
+        </section>
+
+        <!-- ============================================ -->
+        <!-- CALLOUT-NOTE: Format + Content               -->
+        <!-- ============================================ -->
+        <div class="callout callout-note">
+          <div class="callout-title">Note</div>
+          <p>Output formatting instructions work best when combined with content constraints. Specifying both <em>what</em> information to include and <em>how</em> to structure it gives the model two layers of guidance. For example, "Return a JSON object with exactly three fields: summary (string, max 50 words), sentiment (one of: positive, negative, neutral), and confidence (number between 0 and 1)" constrains both format and content simultaneously.</p>
+        </div>
+
+        <!-- ============================================ -->
+        <!-- QUIZ                                         -->
+        <!-- ============================================ -->
+        <div class="quiz" data-answer="2">
+          <h4>Knowledge Check</h4>
+          <p>What is the most reliable way to ensure a model produces valid JSON output?</p>
+          <div class="quiz-options">
+            <button>Simply write "respond in JSON" at the end of the prompt</button>
+            <button>Provide an example of the exact JSON structure and instruct the model to output only valid JSON</button>
+            <button>Ask the model to think step-by-step about JSON formatting</button>
+            <button>Always use the largest available model, since larger models produce better JSON</button>
+          </div>
+          <div class="quiz-feedback"></div>
+        </div>
+
+        <!-- ============================================ -->
+        <!-- EXERCISE                                     -->
+        <!-- ============================================ -->
+        <div class="exercise">
+          <div class="exercise-header">
+            <h3>Practice: Extract Structured Data from a Review</h3>
+            <p>Write a prompt that takes the following restaurant review and extracts structured data as JSON. Your JSON output should include these fields: <code>restaurant_name</code> (string), <code>cuisine_type</code> (string), <code>rating</code> (number, 1-5), <code>pros</code> (array of strings), <code>cons</code> (array of strings), and <code>recommended_dishes</code> (array of strings).</p>
+            <p><strong>Here is the review text your prompt should process:</strong></p>
+            <p><em>"We tried The Golden Orchard last Friday for their Thai-inspired tasting menu, and it was a memorable experience. The pad kra pao was bursting with flavor — easily the best I've had outside of Bangkok — and the massaman curry was rich and perfectly spiced. The mango sticky rice dessert was a showstopper. Service was attentive and friendly throughout the evening. On the downside, the wait for a table was nearly 45 minutes despite having a reservation, and the noise level made conversation difficult. The prices are also on the steep side for the portion sizes. Overall I'd give it a solid 4 out of 5 — the food quality pulls it through despite the rough edges."</em></p>
+          </div>
+          <div class="exercise-body">
+            <textarea class="exercise-area" rows="14" placeholder="Write your prompt here. Include the review text, specify the exact JSON schema, and add instructions to produce clean JSON output..."></textarea>
+          </div>
+          <div class="exercise-hint">
+            <button class="btn-hint">Show Hint</button>
+            <div class="hint-content">
+              <p>Start by specifying the task clearly: "Extract structured information from the following restaurant review." Then define the exact JSON schema with field names and types. Include a concrete example of the expected output structure with placeholder values so the model knows exactly what shape to produce. End with an instruction like "Respond with ONLY valid JSON. Do not include any other text."</p>
+            </div>
+          </div>
+          <div class="exercise-sample">
+            <button class="btn-sample">Show Sample Answer</button>
+            <div class="sample-content">
+              <pre><code>Extract structured information from the restaurant review below.
+Return ONLY a valid JSON object using exactly this schema:
+
+{
+  "restaurant_name": "string",
+  "cuisine_type": "string",
+  "rating": number (1-5),
+  "pros": ["string", "string"],
+  "cons": ["string", "string"],
+  "recommended_dishes": ["string", "string"]
+}
+
+Rules:
+- Use the exact field names shown above.
+- The rating should be a number, not a string.
+- Each array should contain as many items as the review supports.
+- Do not include markdown code fences or any text outside the JSON.
+
+Review:
+"We tried The Golden Orchard last Friday for their Thai-inspired
+tasting menu, and it was a memorable experience. The pad kra pao
+was bursting with flavor — easily the best I've had outside of
+Bangkok — and the massaman curry was rich and perfectly spiced.
+The mango sticky rice dessert was a showstopper. Service was
+attentive and friendly throughout the evening. On the downside,
+the wait for a table was nearly 45 minutes despite having a
+reservation, and the noise level made conversation difficult.
+The prices are also on the steep side for the portion sizes.
+Overall I'd give it a solid 4 out of 5 — the food quality pulls
+it through despite the rough edges."
+
+---
+
+Expected output:
+
+{
+  "restaurant_name": "The Golden Orchard",
+  "cuisine_type": "Thai",
+  "rating": 4,
+  "pros": [
+    "Excellent pad kra pao with authentic flavor",
+    "Rich and perfectly spiced massaman curry",
+    "Outstanding mango sticky rice dessert",
+    "Attentive and friendly service"
+  ],
+  "cons": [
+    "Long wait time (45 minutes) despite reservation",
+    "High noise level making conversation difficult",
+    "Prices are steep relative to portion sizes"
+  ],
+  "recommended_dishes": [
+    "Pad kra pao",
+    "Massaman curry",
+    "Mango sticky rice"
+  ]
+}</code></pre>
+            </div>
+          </div>
+        </div>
+
+        <!-- ============================================ -->
+        <!-- LESSON NAV                                   -->
+        <!-- ============================================ -->
+        <div class="lesson-nav">
+          <a href="06-few-shot-examples.html" class="nav-prev">&larr; Previous: Few-Shot Examples</a>
+          <button class="btn-complete" data-lesson="07">Mark Complete</button>
+          <a href="08-iteration-refinement.html" class="nav-next">Next: Iteration &amp; Refinement &rarr;</a>
+        </div>
+
+      </article>
+    </div>
+  </main>
+
+  <script src="../js/main.js"></script>
+</body>
+</html>

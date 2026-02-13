@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lesson 6: Few-Shot Examples — Prompt Design Course</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="logo"><a href="../index.html">Prompt Design Course</a></div>
+    <div class="header-controls">
+      <button class="btn-icon" id="sidebar-toggle" aria-label="Toggle sidebar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h18"/></svg>
+      </button>
+      <button class="btn-icon" id="theme-toggle" aria-label="Toggle theme">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <aside class="sidebar">
+    <div class="sidebar-section-title">Course</div>
+    <ul class="sidebar-nav">
+      <li><a href="../index.html" data-lesson="home"><span class="lesson-number">&bull;</span> Overview</a></li>
+      <li><a href="01-fundamentals.html" data-lesson="01"><span class="lesson-number">1</span> Fundamentals</a></li>
+      <li><a href="02-clarity-specificity.html" data-lesson="02"><span class="lesson-number">2</span> Clarity &amp; Specificity</a></li>
+      <li><a href="03-structured-prompts.html" data-lesson="03"><span class="lesson-number">3</span> Structured Prompts</a></li>
+      <li><a href="04-role-context.html" data-lesson="04"><span class="lesson-number">4</span> Role &amp; Context</a></li>
+      <li><a href="05-chain-of-thought.html" data-lesson="05"><span class="lesson-number">5</span> Chain of Thought</a></li>
+      <li><a href="06-few-shot-examples.html" data-lesson="06"><span class="lesson-number">6</span> Few-Shot Examples</a></li>
+      <li><a href="07-output-formatting.html" data-lesson="07"><span class="lesson-number">7</span> Output Formatting</a></li>
+      <li><a href="08-iteration-refinement.html" data-lesson="08"><span class="lesson-number">8</span> Iteration &amp; Refinement</a></li>
+      <li><a href="09-advanced-techniques.html" data-lesson="09"><span class="lesson-number">9</span> Advanced Techniques</a></li>
+      <li><a href="10-real-world-applications.html" data-lesson="10"><span class="lesson-number">10</span> Real-World Applications</a></li>
+    </ul>
+  </aside>
+
+  <main class="main-content">
+    <div class="lesson-progress"><div class="progress-fill"></div></div>
+    <div class="content-wrapper">
+      <article class="lesson-content">
+        <div class="lesson-header">
+          <div class="lesson-label">Lesson 6</div>
+          <h1>Few-Shot Examples</h1>
+          <p class="lesson-description">How to teach the model by showing, not just telling &mdash; using examples to define the pattern you want.</p>
+        </div>
+
+        <!-- ZERO-SHOT VS. FEW-SHOT PROMPTING -->
+        <h2>Zero-Shot vs. Few-Shot Prompting</h2>
+
+        <p>Every prompt you have written so far in this course has been a <strong>zero-shot</strong> prompt: you gave the model instructions and expected it to figure out how to execute them without any demonstrations. Zero-shot prompting works well for tasks the model already understands &mdash; answering factual questions, writing paragraphs of prose, or performing basic translations. But the moment your task has a specific format, a nuanced classification scheme, or an unusual style, instructions alone start to fall short.</p>
+
+        <p>This is where examples come in. By including one or more worked demonstrations directly in the prompt, you shift from <em>describing</em> what you want to <em>showing</em> what you want. The terminology comes from machine learning research:</p>
+
+        <ul>
+          <li><strong>Zero-shot:</strong> No examples provided. The model relies entirely on your written instructions and its training data to infer the correct behavior.</li>
+          <li><strong>One-shot:</strong> A single example is provided. This is often enough to establish the output format, but it gives the model only one data point to generalize from.</li>
+          <li><strong>Few-shot:</strong> Two to five examples are provided. This is the sweet spot for most tasks. Multiple examples let the model triangulate the pattern with much higher confidence.</li>
+        </ul>
+
+        <p>So when should you reach for few-shot prompting instead of zero-shot? The rule of thumb is straightforward: <strong>use few-shot examples whenever your task has a specific pattern, format, or classification scheme that would be tedious or ambiguous to describe in words alone</strong>. If you find yourself writing a long paragraph trying to explain exactly what the output should look like, chances are that two or three examples would communicate the same thing more clearly and reliably.</p>
+
+        <p>Few-shot prompting is especially valuable for classification tasks (sentiment analysis, topic tagging, intent detection), data extraction (pulling structured fields out of messy text), and style matching (generating text that follows a specific voice or structure). In all of these cases, the examples serve as a contract between you and the model: "Here is exactly what I mean. Do this."</p>
+
+        <!-- TEACHING BY SHOWING -->
+        <h2>Teaching by Showing</h2>
+
+        <p>There is a fundamental reason why examples work so well: humans and language models alike are better at <strong>pattern matching</strong> than at following abstract descriptions. If you tell someone "write in a warm but professional tone," they might interpret that a dozen different ways. But if you show them three examples of warm-but-professional writing, they can match the pattern with remarkable consistency.</p>
+
+        <p>The same principle applies to models. When you include examples in a prompt, the model does not just read them &mdash; it <em>reverse-engineers</em> them. It identifies the mapping between input and output, picks up on formatting conventions, mirrors the level of detail, and reproduces the style. Every aspect of your examples teaches the model something:</p>
+
+        <ul>
+          <li><strong>The format</strong> of your examples teaches the model how to structure its response. If every example output is a single word, the model will produce a single word. If every example output is a paragraph, the model will produce a paragraph.</li>
+          <li><strong>The style</strong> of your examples teaches the model what register to use. Formal examples produce formal outputs. Casual examples produce casual outputs.</li>
+          <li><strong>The content boundaries</strong> of your examples teach the model what to include and what to leave out. If your example outputs only mention the top three items, the model will limit itself similarly.</li>
+          <li><strong>The edge cases</strong> in your examples teach the model how to handle tricky inputs. If you include an ambiguous example and show the correct classification, the model learns that boundary.</li>
+        </ul>
+
+        <p>The upshot is powerful: <strong>"Do as I show" is almost always more effective than "Do as I say."</strong> A well-chosen set of examples communicates intent with a precision that even the most carefully worded instructions struggle to match. This does not mean instructions are useless &mdash; in practice, the best few-shot prompts combine a brief instruction with several examples. But the examples do most of the heavy lifting.</p>
+
+        <p>Here is a sentiment classification prompt that demonstrates this approach. Notice how the three examples establish the exact format, the classification categories, and the level of detail expected in the output:</p>
+
+        <div class="code-block">
+          <div class="code-block-header">
+            <span class="label">Sentiment Classification with Few-Shot Examples</span>
+            <button class="btn-copy">Copy</button>
+          </div>
+          <pre><code>Classify the sentiment of the following customer review
+as Positive, Negative, or Neutral. Provide a one-sentence
+explanation for your classification.
+
+Input: "This laptop is incredible. The battery lasts all
+day, the screen is gorgeous, and it handles video editing
+without breaking a sweat. Best purchase I've made this year."
+Output: Positive &mdash; The reviewer praises multiple features
+(battery, screen, performance) and calls it their best
+purchase of the year.
+
+Input: "Terrible experience. The package arrived damaged,
+customer support took five days to respond, and the
+replacement they sent was the wrong color. I want a refund."
+Output: Negative &mdash; The reviewer describes multiple failures
+(damaged package, slow support, wrong replacement) and
+demands a refund.
+
+Input: "The shoes fit well and look decent, but the sole
+started peeling after two weeks. For the price, I expected
+better durability. They're okay for casual wear, I guess."
+Output: Neutral &mdash; The reviewer notes some positives (fit,
+appearance) but expresses disappointment about durability,
+resulting in a mixed overall impression.
+
+Input: "{{NEW_REVIEW}}"
+Output:</code></pre>
+        </div>
+
+        <p>The three examples cover the full range of categories (positive, negative, neutral) and each follows an identical format: the classification label, an em dash, then a concise explanation referencing specific details from the input. When the model encounters the final empty <code>Output:</code>, it knows exactly what to produce.</p>
+
+        <!-- CHOOSING GOOD EXAMPLES -->
+        <h2>Choosing Good Examples</h2>
+
+        <p>Not all examples are created equal. Poorly chosen examples can be worse than no examples at all, because the model will faithfully reproduce whatever patterns it finds &mdash; including bad ones. Here are the principles for selecting examples that actually improve your results:</p>
+
+        <p><strong>Cover the typical cases.</strong> Your examples should represent the kinds of inputs the model will actually encounter. If 80% of your real data is straightforward, most of your examples should be straightforward too. This gives the model a solid baseline for the common case.</p>
+
+        <p><strong>Include at least one edge case.</strong> After covering the typical cases, add an example that demonstrates a tricky or ambiguous scenario. For sentiment classification, this might be a sarcastic review or one with mixed feelings. For data extraction, this might be an input where a field is missing. Edge case examples are where few-shot prompting shines, because they show the model how to handle situations that instructions alone cannot easily describe.</p>
+
+        <p><strong>Make examples representative of your actual data.</strong> If your real inputs are informal customer messages full of typos and slang, do not use perfectly polished prose in your examples. The model will match the style of your examples, and if there is a mismatch between the example style and the real input style, performance will suffer.</p>
+
+        <p><strong>Use diverse examples.</strong> If all your examples are too similar &mdash; same length, same structure, same difficulty level &mdash; the model may overfit to those specific characteristics and struggle with anything different. Vary the length, complexity, and content of your examples to teach the model the full range of acceptable inputs.</p>
+
+        <p><strong>Keep examples consistent in quality.</strong> Every example should represent the standard you want the model to meet. If one example has a sloppy explanation and another has a detailed one, the model will be confused about which standard to follow. Treat your examples as the gold standard for the task.</p>
+
+        <div class="callout callout-tip">
+          <div class="callout-title">Tip</div>
+          <p>Include at least one edge case in your examples. If you are classifying sentiment, include a tricky one like sarcasm or mixed feelings. If you are extracting data, include an input where a field is missing. Edge cases are where instructions fail and examples succeed &mdash; they show the model exactly how to handle the ambiguous scenarios that would otherwise be impossible to describe.</p>
+        </div>
+
+        <p>Here is a data extraction prompt that puts these principles into practice. The two examples show how to pull structured information from messy, unstructured text &mdash; and the second example intentionally demonstrates what to do when a field is not mentioned:</p>
+
+        <div class="code-block">
+          <div class="code-block-header">
+            <span class="label">Data Extraction with Few-Shot Examples</span>
+            <button class="btn-copy">Copy</button>
+          </div>
+          <pre><code>Extract the following fields from the job posting text:
+title, company, location, salary_range, and experience_level.
+If a field is not mentioned, write "Not specified."
+Return the result as key-value pairs.
+
+Input: "We're hiring a Senior Frontend Developer here at
+BrightPath Technologies! This is a full-time remote position
+based out of our Austin, TX headquarters. Ideal candidates
+have 5+ years of experience with React and TypeScript. The
+compensation range for this role is $130,000 to $165,000
+annually plus equity."
+Output:
+title: Senior Frontend Developer
+company: BrightPath Technologies
+location: Remote (Austin, TX)
+salary_range: $130,000 &ndash; $165,000
+experience_level: 5+ years
+
+Input: "Looking for a part-time marketing coordinator to
+join our small team. We're a boutique design agency in
+Brooklyn. You'll manage social media, draft newsletters,
+and coordinate with freelancers. Great opportunity for
+someone early in their career."
+Output:
+title: Marketing Coordinator
+company: Not specified
+location: Brooklyn
+salary_range: Not specified
+experience_level: Early career
+
+Input: "{{NEW_JOB_POSTING}}"
+Output:</code></pre>
+        </div>
+
+        <p>The first example covers the straightforward case where all fields are present. The second example demonstrates the edge case &mdash; no company name is explicitly stated and no salary is mentioned &mdash; teaching the model to produce "Not specified" rather than guessing or hallucinating values. Together, these two examples define the extraction pattern far more precisely than instructions alone could achieve.</p>
+
+        <!-- FORMAT CONSISTENCY -->
+        <h2>Format Consistency</h2>
+
+        <p>If there is one rule above all others when writing few-shot examples, it is this: <strong>every example must use exactly the same format</strong>. The model is a pattern matcher, and inconsistent formatting gives it contradictory patterns to match against. The result is unpredictable output that may borrow parts of one format and parts of another.</p>
+
+        <p>Consistency means several things in practice:</p>
+
+        <ul>
+          <li><strong>Same delimiters.</strong> If your first example uses <code>Input:</code> and <code>Output:</code> as labels, every subsequent example must use the identical labels. Do not switch to <code>Question:</code> and <code>Answer:</code> partway through, even if they mean the same thing to a human reader.</li>
+          <li><strong>Same structure.</strong> If your first example output is a bulleted list with three items, all your example outputs should be bulleted lists with three items. Varying the structure from example to example sends mixed signals.</li>
+          <li><strong>Same level of detail.</strong> If your first example includes a one-sentence explanation, all examples should include a one-sentence explanation. Do not write a paragraph for one example and a single word for the next.</li>
+          <li><strong>Same separator between examples.</strong> Use a consistent visual break between examples &mdash; a blank line, a horizontal rule, or a numbered label like <code>[Example 1]</code>. This helps the model understand where one example ends and the next begins.</li>
+        </ul>
+
+        <p>Think of your examples as rows in a table. Every row should have the same columns in the same order, even if the values are different. When the model reaches the final incomplete row (the actual input it needs to process), it should be able to complete it by following the pattern established by all the preceding rows.</p>
+
+        <div class="callout callout-warning">
+          <div class="callout-title">Warning</div>
+          <p>Be careful about the order of your examples. If all your positive examples come first and all your negative examples come last, the model may develop a recency bias toward the last category it saw. Mix up the categories so the model does not anchor to positional patterns instead of content patterns.</p>
+        </div>
+
+        <!-- COMPARISON: ZERO-SHOT VS FEW-SHOT -->
+        <h2>Zero-Shot vs. Few-Shot in Practice</h2>
+
+        <p>To see the practical impact of few-shot examples, let us compare a zero-shot prompt and a few-shot prompt for the same task: classifying incoming emails into categories. The zero-shot version relies entirely on instructions, while the few-shot version shows the model exactly what each category looks like.</p>
+
+        <div class="comparison">
+          <div class="comparison-side before">
+            <div class="comparison-label">Zero-Shot</div>
+            <pre>Classify the following email into one of
+these categories: Urgent, Informational,
+Action Required, or Spam.
+
+Return only the category name.
+
+Email: "Hi team, just a reminder that the
+Q3 budget reports are due by end of day
+Friday. Please submit through the portal.
+Let me know if you have questions."</pre>
+          </div>
+          <div class="comparison-side after">
+            <div class="comparison-label">Few-Shot</div>
+            <pre>Classify the following email into one of
+these categories: Urgent, Informational,
+Action Required, or Spam.
+
+Email: "The server is down and customers
+cannot access their accounts. We need
+all hands on deck immediately."
+Category: Urgent
+
+Email: "Our office will be closed on
+Monday, July 4th for the holiday. Normal
+hours resume Tuesday."
+Category: Informational
+
+Email: "Congratulations! You've won a
+$1,000 gift card. Click here to claim
+your prize before it expires."
+Category: Spam
+
+Email: "Hi team, just a reminder that the
+Q3 budget reports are due by end of day
+Friday. Please submit through the portal.
+Let me know if you have questions."
+Category:</pre>
+          </div>
+        </div>
+
+        <p>The zero-shot version might work, but it leaves room for ambiguity. Is the budget reminder "Informational" because it is a reminder, or "Action Required" because it asks for a submission? The model has to guess. The few-shot version eliminates this ambiguity by demonstrating what each category looks like with concrete examples. The model can see that urgent emails involve crises, informational emails are announcements, and spam has telltale signs like "click here to claim." When it reaches the budget email, it can match the pattern confidently: there is a deadline and a required action, making "Action Required" the clear choice.</p>
+
+        <p>This example illustrates a broader truth: <strong>few-shot prompting does not just improve formatting &mdash; it improves classification accuracy</strong>. By showing the model the decision boundaries between categories, you reduce misclassification on ambiguous inputs.</p>
+
+        <!-- HOW MANY EXAMPLES -->
+        <h2>How Many Examples?</h2>
+
+        <p>One of the most common questions about few-shot prompting is how many examples to include. The answer depends on your task, but there are clear guidelines:</p>
+
+        <p><strong>Zero examples</strong> (zero-shot) is fine for tasks the model already handles well out of the box: factual questions, general writing, simple translations, or widely known formats like JSON or CSV. If the model already knows what to do, examples just waste tokens.</p>
+
+        <p><strong>One example</strong> (one-shot) is a significant step up from zero for format-heavy tasks. A single example establishes the output structure, delimiter style, and level of detail. For many tasks, jumping from zero to one example produces the biggest quality improvement of any number.</p>
+
+        <p><strong>Two to five examples</strong> (few-shot) is the sweet spot for most classification, extraction, and pattern-matching tasks. Multiple examples let the model generalize across variations and handle edge cases. Each additional example after the first provides diminishing but still meaningful returns &mdash; up to a point.</p>
+
+        <p><strong>More than five examples</strong> rarely justifies the cost. After about five well-chosen examples, additional ones consume significant tokens (increasing cost and latency) with minimal accuracy improvement. If the model still struggles after five examples, the problem is usually not the number of examples &mdash; it is the task description, the example quality, or the difficulty of the task itself.</p>
+
+        <p>Here is a practical decision framework:</p>
+
+        <ul>
+          <li>Start with <strong>2&ndash;3 examples</strong> covering distinct categories or scenarios.</li>
+          <li>Test the prompt on a handful of real inputs.</li>
+          <li>If accuracy is low, <strong>add 1&ndash;2 more examples</strong> targeting the specific failure cases.</li>
+          <li>If accuracy is still low after 5 examples, <strong>revisit your instructions</strong> or simplify the task rather than adding more examples.</li>
+        </ul>
+
+        <div class="callout callout-note">
+          <div class="callout-title">Note</div>
+          <p>Token cost is a real consideration. Each example adds to the prompt length, and you pay for prompt tokens on every single API call. If your system processes thousands of requests per day, the difference between 2 examples and 5 examples adds up fast. Find the minimum number of examples that achieves acceptable accuracy, and stop there.</p>
+        </div>
+
+        <!-- QUIZ -->
+        <h2>Check Your Understanding</h2>
+
+        <div class="quiz" data-answer="b">
+          <h4>Knowledge Check</h4>
+          <p>How many few-shot examples typically provides the best balance of accuracy and token efficiency for most classification and extraction tasks?</p>
+          <ul class="quiz-options">
+            <li class="quiz-option">
+              <label><input type="radio" name="quiz1" value="a"> 1 example &mdash; one is always enough to establish the pattern</label>
+            </li>
+            <li class="quiz-option">
+              <label><input type="radio" name="quiz1" value="b"> 2&ndash;5 examples &mdash; enough to cover variations without excessive token usage</label>
+            </li>
+            <li class="quiz-option">
+              <label><input type="radio" name="quiz1" value="c"> 10&ndash;15 examples &mdash; more examples always produce better results</label>
+            </li>
+            <li class="quiz-option">
+              <label><input type="radio" name="quiz1" value="d"> As many as possible &mdash; there is no upper limit on usefulness</label>
+            </li>
+          </ul>
+          <div class="quiz-feedback" data-correct="Correct! Two to five examples is the sweet spot for most tasks. This range provides enough demonstrations for the model to generalize across variations and edge cases, while keeping token costs manageable. Beyond five examples, you typically see diminishing returns." data-incorrect="Not quite. While one example helps establish format, it does not cover enough variation for reliable classification. And while more examples can help, returns diminish sharply after about five. The sweet spot is 2&ndash;5 examples. Try again!"></div>
+        </div>
+
+        <!-- EXERCISE -->
+        <h2>Exercise</h2>
+
+        <div class="exercise">
+          <div class="exercise-header">
+            <h3>Build a Few-Shot Classification Prompt</h3>
+            <p>Your task: write a complete few-shot prompt for classifying customer support tickets into four categories: <strong>Billing</strong>, <strong>Technical</strong>, <strong>Feature Request</strong>, and <strong>Account</strong>. Your prompt should include a brief instruction followed by four examples &mdash; one for each category. Make sure each example uses a consistent Input/Category format and that the examples are representative of real customer messages.</p>
+          </div>
+          <div class="exercise-body">
+            <textarea class="exercise-area" id="exercise-fewshot" placeholder="Write your few-shot classification prompt here. Include:
+1. A brief instruction explaining the task
+2. Four examples (one per category) using consistent Input/Category format
+3. A final Input with an empty Category for the model to complete
+
+Remember: keep the format identical across all examples, mix up the order of categories, and include at least one example that could be ambiguous."></textarea>
+          </div>
+          <div class="exercise-hint">
+            <button class="btn-hint">Show Hint</button>
+            <div class="hint-content">
+              <p>Structure your prompt like this:</p>
+              <ol>
+                <li><strong>Instruction</strong> (1&ndash;2 sentences): Tell the model to classify the ticket and what the four categories are.</li>
+                <li><strong>Example 1</strong>: A billing-related message (e.g., unexpected charge, invoice question, payment method issue).</li>
+                <li><strong>Example 2</strong>: A technical issue (e.g., app crashing, feature not working, error message).</li>
+                <li><strong>Example 3</strong>: A feature request (e.g., "It would be great if you could add...").</li>
+                <li><strong>Example 4</strong>: An account issue (e.g., password reset, updating profile, account access problem).</li>
+                <li><strong>Final input</strong>: The new ticket to classify, followed by <code>Category:</code> with no value.</li>
+              </ol>
+              <p>For an edge case, consider a ticket like "I was charged twice and now I can't log in" which touches both billing and account &mdash; make sure your example shows which category takes priority.</p>
+            </div>
+          </div>
+          <div class="exercise-sample">
+            <button class="btn-sample">Show Sample Answer</button>
+            <div class="sample-content">
+              <pre><code>Classify the following customer support ticket into one of
+these categories: Billing, Technical, Feature Request, or
+Account. Return only the category name.
+
+Input: "My app crashes every time I try to upload a file
+larger than 10 MB. I'm on the latest version (4.2.1) and
+using a Samsung Galaxy S23. This started happening after
+the last update."
+Category: Technical
+
+Input: "I noticed a $49.99 charge on my credit card from
+your company but I cancelled my subscription last month.
+Can you please look into this and process a refund?"
+Category: Billing
+
+Input: "I've been locked out of my account for two days.
+I've tried resetting my password three times but I never
+receive the reset email. My email on file is correct."
+Category: Account
+
+Input: "It would be really useful if you could add a dark
+mode option to the mobile app. I use it a lot at night
+and the bright white background is hard on the eyes.
+Other apps in this space already offer this."
+Category: Feature Request
+
+Input: "{{NEW_TICKET}}"
+Category:</code></pre>
+            </div>
+          </div>
+        </div>
+
+        <div class="lesson-nav">
+          <a href="05-chain-of-thought.html" class="nav-prev">&larr; Previous: Chain of Thought</a>
+          <button class="btn-complete" data-lesson="06">Mark Complete</button>
+          <a href="07-output-formatting.html" class="nav-next">Next: Output Formatting &rarr;</a>
+        </div>
+      </article>
+    </div>
+  </main>
+  <script src="../js/main.js"></script>
+</body>
+</html>

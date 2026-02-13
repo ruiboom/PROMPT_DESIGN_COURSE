@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lesson 2: Clarity &amp; Specificity — Prompt Design Course</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <!-- Header -->
+  <header class="site-header">
+    <div class="logo"><a href="../index.html">Prompt Design Course</a></div>
+    <div class="header-controls">
+      <button class="btn-icon" id="sidebar-toggle" aria-label="Toggle sidebar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h18"/></svg>
+      </button>
+      <button class="btn-icon" id="theme-toggle" aria-label="Toggle theme">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="sidebar-section-title">Course</div>
+    <ul class="sidebar-nav">
+      <li><a href="../index.html" data-lesson="home"><span class="lesson-number">&bull;</span> Overview</a></li>
+      <li><a href="01-fundamentals.html" data-lesson="01"><span class="lesson-number">1</span> Fundamentals</a></li>
+      <li><a href="02-clarity-specificity.html" data-lesson="02"><span class="lesson-number">2</span> Clarity &amp; Specificity</a></li>
+      <li><a href="03-structured-prompts.html" data-lesson="03"><span class="lesson-number">3</span> Structured Prompts</a></li>
+      <li><a href="04-role-context.html" data-lesson="04"><span class="lesson-number">4</span> Role &amp; Context</a></li>
+      <li><a href="05-chain-of-thought.html" data-lesson="05"><span class="lesson-number">5</span> Chain of Thought</a></li>
+      <li><a href="06-few-shot-examples.html" data-lesson="06"><span class="lesson-number">6</span> Few-Shot Examples</a></li>
+      <li><a href="07-output-formatting.html" data-lesson="07"><span class="lesson-number">7</span> Output Formatting</a></li>
+      <li><a href="08-iteration-refinement.html" data-lesson="08"><span class="lesson-number">8</span> Iteration &amp; Refinement</a></li>
+      <li><a href="09-advanced-techniques.html" data-lesson="09"><span class="lesson-number">9</span> Advanced Techniques</a></li>
+      <li><a href="10-real-world-applications.html" data-lesson="10"><span class="lesson-number">10</span> Real-World Applications</a></li>
+    </ul>
+  </aside>
+
+  <main class="main-content">
+    <div class="lesson-progress"><div class="progress-fill"></div></div>
+    <div class="content-wrapper">
+      <article class="lesson-content">
+        <div class="lesson-header">
+          <div class="lesson-label">Lesson 2</div>
+          <h1>Clarity &amp; Specificity</h1>
+          <p class="lesson-description">Learn why vague prompts produce vague results, and how to add the right amount of detail to get exactly what you need.</p>
+        </div>
+
+        <!-- Section 1: Why Ambiguity Kills Results -->
+        <h2>Why Ambiguity Kills Results</h2>
+
+        <p>When you write a prompt, every word you leave out is a decision you are handing to the model. Large language models are designed to be helpful, so when they encounter ambiguity, they do not stop and ask for clarification &mdash; they make assumptions and keep going. The problem is that their assumptions may not match yours.</p>
+
+        <p>Think of ambiguity as a fork in the road. A single vague word can branch into dozens of possible interpretations. The model picks one path and commits to it. If that path happens to align with what you wanted, you get lucky. If it does not, you waste time re-prompting or, worse, you use an output that subtly misses the mark without you realizing it.</p>
+
+        <p>Consider these common ambiguous prompts and the problems they create:</p>
+
+        <ul>
+          <li><strong>"Write about dogs."</strong> &mdash; Should this be a blog post? A research paper? A children's story? About dog breeds, dog behavior, dog health, or the history of domestication? The model has no idea, so it picks whatever is statistically most likely.</li>
+          <li><strong>"Summarize this article."</strong> &mdash; How long should the summary be? One sentence or five paragraphs? Should it focus on key findings, arguments, or narrative? Should it be written for an expert or a general audience?</li>
+          <li><strong>"Help me with my code."</strong> &mdash; Should the model debug it, refactor it, explain it, optimize it, or rewrite it in another language? Without specifics, you might get a lengthy explanation when all you needed was a one-line fix.</li>
+          <li><strong>"Make it better."</strong> &mdash; Better in what way? More concise, more detailed, more formal, more persuasive, more accurate? "Better" is perhaps the most dangerous word in prompt design because it means something different to every person.</li>
+        </ul>
+
+        <p>The underlying principle is simple: <strong>the less you specify, the more the model invents</strong>. Sometimes that creative freedom is exactly what you want. But when you have a clear goal in mind, ambiguity is your enemy.</p>
+
+        <!-- Section 2: Being Explicit About Format -->
+        <h2>Being Explicit About Format</h2>
+
+        <p>One of the easiest and most impactful ways to improve your prompts is to state exactly how you want the output to look. Format instructions eliminate an entire category of guesswork and almost always improve the usefulness of the response.</p>
+
+        <h3>Length</h3>
+        <p>Tell the model how much you want. You can specify this in multiple ways depending on what makes sense for your task:</p>
+        <ul>
+          <li>Word count: "Write a 200-word summary"</li>
+          <li>Paragraph count: "Explain this in 2 short paragraphs"</li>
+          <li>Bullet count: "Give me 5 key takeaways"</li>
+          <li>Sentence count: "Describe each feature in exactly one sentence"</li>
+        </ul>
+        <p>Without a length constraint, models tend to over-produce. If you want a concise answer, you must say so explicitly.</p>
+
+        <h3>Structure</h3>
+        <p>Specify the shape of the output. Do you want prose paragraphs, a numbered list, a bulleted list, a table, a step-by-step tutorial, or a Q&amp;A format? Each of these structures serves a different purpose, and the model will not know which one fits your needs unless you tell it.</p>
+
+        <h3>Tone and Style</h3>
+        <p>The same information can be delivered in radically different ways. A formal research summary reads nothing like a casual blog post, even when they cover the same topic. Common tone descriptors include: formal, casual, conversational, technical, friendly, authoritative, humorous, and empathetic. Combine them as needed &mdash; "friendly but professional" is perfectly valid.</p>
+
+        <div class="code-block">
+          <div class="code-block-header">
+            <span class="label">Well-Specified Prompt</span>
+            <button class="btn-copy">Copy</button>
+          </div>
+<pre><code>Write a beginner-friendly explanation of how DNS works.
+
+Format: 5 numbered steps, each step 1-2 sentences.
+Tone: Casual and conversational, like explaining to a friend.
+Length: No more than 150 words total.
+Audience: Someone who has never studied networking.
+Avoid: Jargon, acronyms (except DNS itself), and code examples.</code></pre>
+        </div>
+
+        <p>Notice how every dimension of the output is nailed down. The model cannot misinterpret what you want here. The format is numbered steps. The tone is casual. The length is capped. The audience is defined. Even what to <em>exclude</em> is stated. This level of clarity takes an extra 30 seconds to write but saves minutes of back-and-forth revision.</p>
+
+        <!-- Section 3: Being Explicit About Scope -->
+        <h2>Being Explicit About Scope</h2>
+
+        <p>Format tells the model <em>how</em> to present the output. Scope tells it <em>what</em> to include and, just as importantly, what to leave out. Scoping your prompt is how you prevent the model from going on tangents or covering ground you do not care about.</p>
+
+        <h3>Narrow the Topic</h3>
+        <p>Broad topics produce broad, generic outputs. Compare these two prompts:</p>
+        <ul>
+          <li><strong>Broad:</strong> "Tell me about dogs."</li>
+          <li><strong>Narrow:</strong> "Explain the health risks of feeding raw chicken bones to small dog breeds under 10 kg."</li>
+        </ul>
+        <p>The first prompt could go in a hundred directions. The second prompt has exactly one direction, and the output will be immediately useful to someone who actually has a small dog and a bag of raw chicken bones.</p>
+
+        <h3>Set Boundaries</h3>
+        <p>Sometimes it helps to explicitly state what is out of scope. For example:</p>
+        <ul>
+          <li>"Compare React and Vue for building single-page applications. <strong>Do not cover Angular, Svelte, or other frameworks.</strong>"</li>
+          <li>"Explain the causes of World War I. <strong>Focus only on the political alliances and arms race; skip the assassination of Franz Ferdinand since I already understand that part.</strong>"</li>
+        </ul>
+        <p>Boundaries prevent the model from wasting tokens on information you already know or do not need.</p>
+
+        <h3>Specify the Audience</h3>
+        <p>The same topic requires completely different treatment depending on who will read the output. "Explain machine learning" for a five-year-old, a college freshman, and a senior data scientist should produce three wildly different responses. Always tell the model who the reader is. This single piece of context shapes vocabulary, depth, assumed knowledge, and examples.</p>
+
+        <div class="callout callout-tip">
+          <div class="callout-title">Tip</div>
+          <p>A good test for specificity: could two different people read your prompt and both produce roughly the same output? If not, your prompt has ambiguity that needs to be resolved. Keep adding detail until the output would be predictable to anyone reading the instructions.</p>
+        </div>
+
+        <!-- Section 4: The Specificity Spectrum -->
+        <h2>The Specificity Spectrum</h2>
+
+        <p>Specificity is not a binary switch &mdash; it is a spectrum. Let us walk through a progression from vague to highly specific and watch how each layer of added detail improves the likely output.</p>
+
+        <div class="comparison">
+          <div class="comparison-side before">
+            <div class="comparison-label">Vague Prompt</div>
+<pre>Write about climate change.</pre>
+          </div>
+          <div class="comparison-side after">
+            <div class="comparison-label">Specific Prompt</div>
+<pre>Write a 300-word blog post explaining
+three practical steps homeowners can take
+to reduce their carbon footprint.
+
+Tone: Encouraging and conversational.
+Audience: Homeowners in suburban areas
+who are new to sustainability.
+Format: Short intro paragraph, then
+3 numbered steps with a bold heading
+for each step, then a 1-sentence
+closing call to action.
+Exclude: Policy debates, corporate
+emissions, and climate science theory.</pre>
+          </div>
+        </div>
+
+        <p>Here is the progression that got us from the left side to the right:</p>
+
+        <ol>
+          <li><strong>Level 0 &mdash; Vague:</strong> "Write about climate change." (Topic only. No format, tone, audience, scope, or length.)</li>
+          <li><strong>Level 1 &mdash; Topic narrowed:</strong> "Write about how homeowners can reduce their carbon footprint." (We have a subtopic now, but still no constraints on format or tone.)</li>
+          <li><strong>Level 2 &mdash; Format added:</strong> "Write a 300-word blog post with 3 practical steps for homeowners to reduce their carbon footprint." (Now we know the length, structure, and angle.)</li>
+          <li><strong>Level 3 &mdash; Tone and audience added:</strong> We specify encouraging tone, suburban homeowners, new to sustainability. (This shapes word choice, complexity, and examples.)</li>
+          <li><strong>Level 4 &mdash; Boundaries set:</strong> We exclude policy debates, corporate emissions, and climate science theory. (This prevents tangents and keeps the output focused.)</li>
+        </ol>
+
+        <p>Each level did not add much text to the prompt, but each level dramatically reduced the number of possible outputs. By Level 4, the model has very little room to deviate from your intent.</p>
+
+        <h3>The "Precise Enough" Principle</h3>
+
+        <p>More specificity is not always better. The goal is to be <em>precise enough</em> for your task, not to write an exhaustive specification for every prompt. A simple factual question like "What is the capital of France?" needs zero additional specification. A complex creative brief for a marketing campaign needs a lot. Match the effort to the task.</p>
+
+        <div class="callout callout-warning">
+          <div class="callout-title">Warning</div>
+          <p>Don't write a 500-word prompt when a 50-word prompt will do. Over-specifying wastes your time, can confuse the model with contradictory constraints, and sometimes stifles the model's ability to produce natural-sounding output. Specificity should match the complexity of your task. Simple question, simple prompt. Complex deliverable, detailed prompt.</p>
+        </div>
+
+        <div class="callout callout-note">
+          <div class="callout-title">Note</div>
+          <p>Clarity and specificity are related but distinct. <strong>Clarity</strong> means your prompt is easy to understand &mdash; no confusing grammar, no contradictions, no ambiguous pronouns. <strong>Specificity</strong> means your prompt contains enough detail to constrain the output. A prompt can be clear but not specific ("Write something nice"), or specific but not clear ("Do the thing with the format like last time but different"). Aim for both.</p>
+        </div>
+
+        <!-- Quiz -->
+        <h2>Check Your Understanding</h2>
+
+        <div class="quiz" data-answer="c">
+          <h4>Which rewrite of "Tell me about Python" is the most effective prompt?</h4>
+          <ul class="quiz-options">
+            <li class="quiz-option">
+              <label><input type="radio" name="quiz1" value="a"> "Tell me about the Python programming language in detail."</label>
+            </li>
+            <li class="quiz-option">
+              <label><input type="radio" name="quiz1" value="b"> "Write a long essay about Python covering everything important."</label>
+            </li>
+            <li class="quiz-option">
+              <label><input type="radio" name="quiz1" value="c"> "Write a 200-word overview of Python's key strengths for web development, aimed at a junior developer who knows JavaScript but has never used Python. Use a bulleted list format."</label>
+            </li>
+            <li class="quiz-option">
+              <label><input type="radio" name="quiz1" value="d"> "Python. Go."</label>
+            </li>
+          </ul>
+          <div class="quiz-feedback" data-correct="Correct! This prompt specifies the topic area (Python for web development), the audience (junior developer with JavaScript background), the format (bulleted list), and the length (200 words). All four dimensions are locked down, leaving minimal room for the model to go off track." data-incorrect="Not quite. Look for the option that specifies the most dimensions: topic area, audience, format, and length. The best prompt removes ambiguity across all of these."></div>
+        </div>
+
+        <!-- Exercises -->
+        <h2>Exercises</h2>
+
+        <div class="exercise">
+          <div class="exercise-header">
+            <h3>Exercise 1: From Vague to Specific</h3>
+            <p>Below are three vague prompts. Rewrite each one to be specific by adding format, tone, length, audience, and scope constraints. You do not need to change the core topic &mdash; just add enough detail to eliminate ambiguity.</p>
+          </div>
+          <div class="exercise-body">
+            <textarea class="exercise-area" id="exercise-2-1">Vague Prompt 1: "Explain machine learning."
+Your rewrite:
+
+
+Vague Prompt 2: "Write a marketing email."
+Your rewrite:
+
+
+Vague Prompt 3: "Help me eat healthier."
+Your rewrite:
+</textarea>
+            <div class="exercise-hint">
+              <button class="btn-hint">Show Hint</button>
+              <div class="hint-content">
+                <p>For each prompt, ask yourself these five questions: (1) Who is the audience? (2) What format should the output take? (3) How long should it be? (4) What tone is appropriate? (5) What specific subtopic or angle should it focus on, and what should it exclude? Answering all five transforms a vague prompt into a specific one.</p>
+              </div>
+            </div>
+            <div class="exercise-sample">
+              <button class="btn-sample">Show Sample Answer</button>
+              <div class="sample-content">
+<pre>Vague Prompt 1: "Explain machine learning."
+Rewrite: "Explain what machine learning is and how it differs
+from traditional programming. Write 2 short paragraphs aimed
+at a business manager with no technical background. Use a
+friendly, jargon-free tone. Include one real-world analogy.
+Do not cover deep learning, neural networks, or math."
+
+Vague Prompt 2: "Write a marketing email."
+Rewrite: "Write a promotional email (150 words max) for a
+25%-off summer sale at an online clothing store targeting
+women aged 25-40. Tone: upbeat and friendly. Format: a
+catchy subject line, a 3-sentence body paragraph, and a
+clear call-to-action button label. Do not mention
+competitor brands."
+
+Vague Prompt 3: "Help me eat healthier."
+Rewrite: "Give me 5 simple weekday breakfast ideas that are
+high in protein (20g+), take under 10 minutes to prepare,
+and use ingredients available at a typical US grocery store.
+Format: numbered list with the meal name in bold followed by
+a one-sentence description and approximate protein content.
+Audience: a busy working adult with no dietary restrictions.
+Exclude smoothie recipes."</pre>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="exercise">
+          <div class="exercise-header">
+            <h3>Exercise 2: Build a Fully Specified Prompt</h3>
+            <p>Your task: write a single prompt that asks an LLM to generate a weekly meal plan for someone with specific dietary restrictions. Your prompt must explicitly define at least these five dimensions: format, length, tone, audience, and scope. Think about what details a meal planner would need to produce something truly useful.</p>
+          </div>
+          <div class="exercise-body">
+            <textarea class="exercise-area" id="exercise-2-2">Write your fully specified meal plan prompt here:
+
+</textarea>
+            <div class="exercise-hint">
+              <button class="btn-hint">Show Hint</button>
+              <div class="hint-content">
+                <p>Think about the practical details: How many days should the plan cover? How many meals per day? What dietary restrictions (gluten-free, vegetarian, nut allergy, etc.)? Should it include a grocery list? Calorie targets? Prep time limits? What format works best for a meal plan &mdash; a table, a daily breakdown, or a simple list? Who is the person &mdash; a college student on a budget, a parent feeding a family, or an athlete with specific macronutrient goals?</p>
+              </div>
+            </div>
+            <div class="exercise-sample">
+              <button class="btn-sample">Show Sample Answer</button>
+              <div class="sample-content">
+<pre>Create a 5-day weekday meal plan (Monday through Friday)
+for a 35-year-old vegetarian woman with a gluten intolerance
+who is trying to eat around 1,800 calories per day.
+
+Requirements:
+- Include 3 meals per day (breakfast, lunch, dinner) and
+  one afternoon snack.
+- Every meal must be gluten-free and vegetarian (eggs and
+  dairy are fine).
+- Each meal should take no more than 30 minutes to prepare.
+- Prioritize whole foods; minimize processed ingredients.
+
+Format: Present the plan as a table with columns for Day,
+Meal, Dish Name, Key Ingredients, and Approximate Calories.
+After the table, include a consolidated grocery list
+organized by category (produce, dairy, grains, pantry).
+
+Tone: Practical and straightforward, no flowery language.
+Length: The table plus grocery list should fit within
+600 words.
+
+Exclude: Recipes that require specialty kitchen equipment
+(e.g., sous vide, food dehydrator). Do not include
+detailed cooking instructions &mdash; just dish names and
+key ingredients.</pre>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Lesson Navigation -->
+        <div class="lesson-nav">
+          <a href="01-fundamentals.html" class="nav-prev">&larr; Previous</a>
+          <button class="btn-complete" data-lesson="02">Mark Complete</button>
+          <a href="03-structured-prompts.html" class="nav-next">Next &rarr;</a>
+        </div>
+      </article>
+    </div>
+  </main>
+  <script src="../js/main.js"></script>
+</body>
+</html>

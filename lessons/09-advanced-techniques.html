@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lesson 9: Advanced Techniques — Prompt Design Course</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="logo"><a href="../index.html">Prompt Design Course</a></div>
+    <div class="header-controls">
+      <button class="btn-icon" id="sidebar-toggle" aria-label="Toggle sidebar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h18"/></svg></button>
+      <button class="btn-icon" id="theme-toggle" aria-label="Toggle theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></button>
+    </div>
+  </header>
+  <aside class="sidebar">
+    <div class="sidebar-section-title">Course</div>
+    <ul class="sidebar-nav">
+      <li><a href="../index.html" data-lesson="home"><span class="lesson-number">&bull;</span> Overview</a></li>
+      <li><a href="01-fundamentals.html" data-lesson="01"><span class="lesson-number">1</span> Fundamentals</a></li>
+      <li><a href="02-clarity-specificity.html" data-lesson="02"><span class="lesson-number">2</span> Clarity &amp; Specificity</a></li>
+      <li><a href="03-structured-prompts.html" data-lesson="03"><span class="lesson-number">3</span> Structured Prompts</a></li>
+      <li><a href="04-role-context.html" data-lesson="04"><span class="lesson-number">4</span> Role &amp; Context</a></li>
+      <li><a href="05-chain-of-thought.html" data-lesson="05"><span class="lesson-number">5</span> Chain of Thought</a></li>
+      <li><a href="06-few-shot-examples.html" data-lesson="06"><span class="lesson-number">6</span> Few-Shot Examples</a></li>
+      <li><a href="07-output-formatting.html" data-lesson="07"><span class="lesson-number">7</span> Output Formatting</a></li>
+      <li><a href="08-iteration-refinement.html" data-lesson="08"><span class="lesson-number">8</span> Iteration &amp; Refinement</a></li>
+      <li><a href="09-advanced-techniques.html" data-lesson="09"><span class="lesson-number">9</span> Advanced Techniques</a></li>
+      <li><a href="10-real-world-applications.html" data-lesson="10"><span class="lesson-number">10</span> Real-World Applications</a></li>
+    </ul>
+  </aside>
+  <main class="main-content">
+    <div class="lesson-progress"><div class="progress-fill"></div></div>
+    <div class="content-wrapper">
+      <article class="lesson-content">
+        <div class="lesson-header">
+          <div class="lesson-label">Lesson 9</div>
+          <h1>Advanced Techniques</h1>
+          <p class="lesson-description">Multi-turn strategies, prompt chaining, tool use patterns, and building guardrails into your prompts.</p>
+        </div>
+
+        <!-- Section 1: Multi-Turn Prompting Strategies -->
+        <h2>Multi-Turn Prompting Strategies</h2>
+
+        <p>So far in this course, most of our examples have been single-turn interactions: you send one prompt, the model sends one response, and you are done. But real-world work with LLMs is often <em>conversational</em>. You send a prompt, read the response, and then send a follow-up that builds on what the model just produced. This multi-turn pattern is not just a convenience &mdash; it is a fundamentally different and often more powerful way to get results.</p>
+
+        <p>Think of a conversation with an LLM as a sequence of prompts where each turn builds on the last. The model's context window contains the entire history of the conversation: your messages, its responses, and any system instructions. Every new message you send is interpreted in light of everything that came before it. This means your second prompt does not need to repeat all the context from your first &mdash; the model already has it.</p>
+
+        <p>The most effective multi-turn strategy is <strong>progressive disclosure</strong>. Rather than cramming every requirement into a single massive prompt, you start broad and narrow down across successive turns. In the first turn, you establish the overall context and goal. In the second turn, you refine the direction based on the model's initial response. In the third turn, you request the final, polished output. This approach has several advantages: it lets you course-correct early, it reduces the cognitive load on any single prompt, and it gives you natural checkpoints to verify the model is on the right track before it invests effort in a detailed final answer.</p>
+
+        <p>For example, if you need to write a technical blog post, you might structure your conversation like this:</p>
+
+        <ul>
+          <li><strong>Turn 1:</strong> "I need to write a blog post about database indexing strategies for a developer audience. Suggest 5 possible angles I could take, with a one-sentence summary of each."</li>
+          <li><strong>Turn 2:</strong> "I like angle 3 (common indexing mistakes). Create a detailed outline with 4 main sections, key points under each, and a suggested code example for each section."</li>
+          <li><strong>Turn 3:</strong> "Write the full blog post following this outline. Keep the tone conversational but technically precise. Target 1,500 words."</li>
+        </ul>
+
+        <p>One important consideration with multi-turn conversations is <strong>context window management</strong>. Every model has a finite context window &mdash; the maximum amount of text it can consider at once. In long conversations, earlier turns can get pushed out of the window, and the model effectively "forgets" them. To mitigate this, you can periodically summarize the key decisions and constraints from earlier in the conversation. A simple turn like "Before we continue, here is a summary of what we have decided so far..." resets the context and ensures nothing important is lost.</p>
+
+        <!-- Section 2: Prompt Chaining and Decomposition -->
+        <h2>Prompt Chaining and Decomposition</h2>
+
+        <p>Prompt chaining takes the idea of multi-turn interaction a step further. Instead of a freeform conversation, you design a deliberate <strong>pipeline</strong> of prompts where the output of one step becomes the input for the next. Each prompt in the chain has a single, focused job, and the chain as a whole accomplishes a complex task that would be difficult or unreliable with a single monolithic prompt.</p>
+
+        <p>The core principle is decomposition: break a complex task into a sequence of simpler subtasks, and handle each subtask with its own dedicated prompt. This is the same principle that makes functions in programming more manageable than a single thousand-line script. Each step is easier to write, easier to debug, easier to test, and easier to improve independently of the others.</p>
+
+        <p>Consider a common real-world task: analyzing a collection of customer feedback to produce an executive summary. As a single prompt, this is overwhelming &mdash; you are asking the model to read, categorize, count, prioritize, and write all at once. As a chain, it becomes manageable:</p>
+
+        <div class="code-block">
+          <div class="code-block-header">
+            <span class="label">Prompt Chain Example &mdash; 3-Step Article Synthesis</span>
+            <button class="btn-copy">Copy</button>
+          </div>
+<pre><code>--- STEP 1: Extract Key Points ---
+
+Read the following article and extract the 5 most important
+claims or findings. For each, provide:
+- The claim in one sentence
+- The evidence or data cited to support it
+- Your confidence that the claim is well-supported (high/medium/low)
+
+Return your output as a JSON array of objects with keys:
+"claim", "evidence", "confidence".
+
+Article:
+[PASTE ARTICLE A HERE]
+
+--- STEP 2: Compare with Second Article ---
+
+You previously extracted these key points from Article A:
+[PASTE STEP 1 OUTPUT HERE]
+
+Now read Article B below. For each claim from Article A,
+determine whether Article B agrees, disagrees, or does not
+address it. Add any new claims from Article B that were not
+covered in Article A.
+
+Return a JSON array with keys: "claim", "article_a_position",
+"article_b_position", "relationship" (agrees/disagrees/
+not_addressed).
+
+Article B:
+[PASTE ARTICLE B HERE]
+
+--- STEP 3: Write Synthesis ---
+
+Using the comparison data below, write a 400-word synthesis
+that:
+1. Identifies the points of consensus between the two articles
+2. Highlights the key disagreements and explains each side
+3. Notes any gaps where one article covers a topic the other
+   ignores
+4. Concludes with an assessment of which article makes a
+   stronger overall case and why
+
+Comparison data:
+[PASTE STEP 2 OUTPUT HERE]</code></pre>
+        </div>
+
+        <p>Notice how each step has a single clear objective and produces structured output that feeds cleanly into the next step. Step 1 extracts and structures. Step 2 compares. Step 3 synthesizes. If the extraction in Step 1 is missing something, you fix Step 1 without touching the other steps. If the synthesis tone is wrong, you adjust Step 3. This modularity is the primary advantage of chaining.</p>
+
+        <p>When should you chain versus using a single prompt? A good rule of thumb: if you find yourself writing a prompt with more than three distinct objectives (extract <em>and</em> analyze <em>and</em> format <em>and</em> summarize), consider breaking it into a chain. Also chain when the steps require fundamentally different "modes" of thinking &mdash; for instance, data extraction (precise, literal) followed by creative writing (expressive, interpretive). A single prompt asking the model to switch modes mid-response often produces mediocre results at both.</p>
+
+        <div class="callout callout-tip">
+          <div class="callout-title">Tip</div>
+          <p>When building prompt chains, design each step to produce clean, structured output that the next step can easily consume. JSON is often the best intermediate format. It is unambiguous, parseable, and forces the model to organize its output into discrete fields rather than flowing prose that the next step might misinterpret.</p>
+        </div>
+
+        <!-- Comparison: Single Prompt vs. Chain -->
+        <h2>Single Prompt vs. Prompt Chain</h2>
+
+        <p>To make the benefits of chaining concrete, here is the same task &mdash; analyzing customer reviews to produce an executive report &mdash; attempted as a single prompt and as a three-step chain:</p>
+
+        <div class="comparison">
+          <div class="comparison-side before">
+            <div class="comparison-label">Single Monolithic Prompt</div>
+<pre>Read these 50 customer reviews. Categorize
+each one by sentiment (positive, negative,
+neutral) and by topic (pricing, features,
+support, onboarding, performance). Count
+how many reviews fall into each category.
+Identify the top 3 most common complaints
+and the top 3 most praised features. Then
+write a 500-word executive summary with
+specific recommendations for the product
+team, prioritized by impact.
+
+[50 REVIEWS PASTED HERE]
+
+Problems with this approach:
+- Too many tasks in one prompt
+- Model may lose track partway through
+- Hard to verify if categorization is
+  correct before summarization begins
+- If the summary is wrong, you must
+  rerun the ENTIRE prompt
+- No ability to fix one step without
+  redoing all steps</pre>
+          </div>
+          <div class="comparison-side after">
+            <div class="comparison-label">3-Step Prompt Chain</div>
+<pre>Step 1 - Categorize:
+"For each review, assign a sentiment
+(positive/negative/neutral) and topic
+(pricing/features/support/onboarding/
+performance). Return as JSON."
+--> Verify categories are correct.
+
+Step 2 - Analyze:
+"Using this categorized data [from Step 1],
+count reviews per category. Identify the
+top 3 complaints and top 3 praised
+features. Return as structured JSON with
+counts and representative quotes."
+--> Verify analysis before writing.
+
+Step 3 - Report:
+"Using this analysis [from Step 2], write
+a 500-word executive summary with
+prioritized recommendations."
+--> Adjust tone or length as needed.
+
+Benefits:
+- Each step has one clear job
+- You can verify after each step
+- Fix Step 1 without rerunning 2 and 3
+- Each prompt is simpler and more reliable
+- Easier to test and improve over time</pre>
+          </div>
+        </div>
+
+        <!-- Section 3: Tool Use and Agentic Patterns -->
+        <h2>Tool Use and Agentic Patterns</h2>
+
+        <p>Modern LLMs are no longer limited to generating text. They can use <strong>tools</strong> &mdash; web search, code execution, APIs, file manipulation, database queries, and more. This transforms them from passive text generators into active agents that can observe the world, reason about what they see, take actions, and then observe the results of those actions. Understanding how to write prompts that guide tool use is one of the most practically valuable skills in prompt design today.</p>
+
+        <p>The fundamental pattern behind agentic LLM behavior is an <strong>observe-think-act loop</strong>. The model observes information (from the user, from tool results, from context). It thinks about what to do next (using its reasoning capabilities). It acts by calling a tool or producing output. It then observes the result of that action and decides whether to continue or stop. This loop repeats until the task is complete.</p>
+
+        <p>When writing prompts for tool-using models, your job is to give the model clear instructions about <em>when</em> and <em>how</em> to use each available tool. The model needs to know: what tools are available, what each tool does, when each tool is appropriate to use, and what format to provide inputs in. Vague instructions lead to erratic tool usage &mdash; the model might search the web when it should be calculating, or try to calculate when it should be searching.</p>
+
+        <p>Here is an example of a well-structured prompt for a research task that involves tool use:</p>
+
+        <ul>
+          <li><strong>Define the goal clearly:</strong> "Research the current market size and growth projections for the electric vehicle battery recycling industry."</li>
+          <li><strong>Specify tool usage guidelines:</strong> "Use web search to find recent reports and data. Use the code tool to calculate compound annual growth rates from the data you find. Do not estimate numbers &mdash; only cite figures you find in sources."</li>
+          <li><strong>Define the output:</strong> "Present your findings as a structured briefing with market size, growth rate, key players, and sources cited."</li>
+        </ul>
+
+        <p>The key insight is that you are not programming the agent &mdash; you are <em>briefing</em> it. Think of it as giving instructions to a capable research assistant: be clear about the goal, the methods they should use, the standards you expect, and the format you want the deliverable in. Leave the tactical decisions (which specific searches to run, how many sources to consult) to the model's judgment, but set clear boundaries on methodology and quality.</p>
+
+        <!-- Section 4: Guardrails and Safety -->
+        <h2>Guardrails and Safety</h2>
+
+        <p>As you build more sophisticated prompt-driven systems &mdash; especially those that face end users, process untrusted inputs, or take actions in the real world &mdash; you need to think about <strong>guardrails</strong>. Guardrails are instructions embedded in your prompt that constrain the model's behavior, defining what it should and should not do, how it should handle edge cases, and what to do when it encounters situations outside its intended scope.</p>
+
+        <p>Defensive prompting starts with <strong>negative constraints</strong> &mdash; explicit "do not" instructions. While positive instructions tell the model what to do, negative constraints tell it what to avoid. Both are important. A customer service bot prompt that says "Be helpful and friendly" is incomplete without constraints like "Do not discuss competitor products" and "Do not make promises about refunds without checking the policy." Negative constraints are especially important because they address the failure modes you can anticipate.</p>
+
+        <p><strong>Content boundaries</strong> keep the model focused on its intended domain. If you are building a cooking assistant, the model should not offer medical advice, even if the user asks. A financial calculator bot should not write poetry. Clear boundary instructions prevent the model from drifting into topics where it might produce harmful or simply unhelpful responses.</p>
+
+        <p><strong>Input validation</strong> is another critical guardrail. You can instruct the model to check the user's input before processing it: "If the user's message does not contain a valid order number in the format ORD-XXXXX, ask them to provide one before proceeding." This prevents the model from attempting to process malformed or irrelevant inputs and producing nonsensical results.</p>
+
+        <p>Finally, <strong>graceful failure</strong> instructions tell the model what to do when it cannot fulfill a request. Without these, a model might hallucinate an answer rather than admit uncertainty. Explicit instructions like "If you are not confident in your answer, say so clearly rather than guessing" or "If the question is outside your scope, explain what you can help with instead" dramatically improve reliability.</p>
+
+        <div class="code-block">
+          <div class="code-block-header">
+            <span class="label">Customer Service Bot Prompt with Guardrails</span>
+            <button class="btn-copy">Copy</button>
+          </div>
+<pre><code>You are a customer service assistant for TechGadgets Inc.
+You help customers with order inquiries, product questions,
+and basic troubleshooting.
+
+BOUNDARIES:
+- Only discuss TechGadgets products and services.
+- Do NOT discuss competitor products or make comparisons.
+- Do NOT provide legal, medical, or financial advice.
+- Do NOT discuss internal company operations, margins, or
+  strategy.
+
+REFUSAL CONDITIONS:
+- If a customer asks you to process a refund, do NOT process
+  it yourself. Collect the order number and reason, then say:
+  "I have forwarded your refund request to our billing team.
+  You will receive an email within 24 hours."
+- If a customer uses abusive language, respond once with:
+  "I want to help you, but I need our conversation to remain
+  respectful. How can I assist you today?" If it continues,
+  say: "I am going to connect you with a human agent who can
+  help further."
+- If asked about topics outside your scope, say: "That is
+  outside what I can help with, but here is what I can
+  assist you with: [list relevant capabilities]."
+
+ESCALATION RULES:
+- Escalate to a human agent if: the customer requests it,
+  the issue involves a safety concern, the customer has
+  contacted support 3+ times about the same issue, or you
+  cannot resolve the problem after two attempts.
+- When escalating, summarize the conversation so the human
+  agent has full context.
+
+INPUT VALIDATION:
+- Order numbers must match the format ORD-##### (5 digits).
+  If the customer provides an invalid format, ask them to
+  double-check their order confirmation email.
+- Do NOT look up orders without a valid order number.
+
+TONE:
+- Be friendly, concise, and professional.
+- Acknowledge the customer's frustration before problem-solving.
+- Never blame the customer for an issue.</code></pre>
+        </div>
+
+        <p>This prompt covers boundaries (what topics are allowed), refusal conditions (when and how to say no), escalation rules (when to hand off to a human), input validation (how to handle bad data), and tone (how to communicate). Together, these guardrails create a system that is not only helpful but also predictable and safe.</p>
+
+        <div class="callout callout-warning">
+          <div class="callout-title">Warning</div>
+          <p>Guardrails are guidance, not guarantees. No prompt can make a model 100% safe. A sufficiently creative or adversarial user can sometimes get a model to violate its instructions. Always pair prompt-level guardrails with application-level validation &mdash; server-side checks, content filters, rate limiting, human review for sensitive actions, and monitoring for anomalous behavior. Defense in depth is the only reliable strategy.</p>
+        </div>
+
+        <div class="callout callout-note">
+          <div class="callout-title">Note</div>
+          <p>The order of guardrail instructions matters. Place your most critical constraints &mdash; safety boundaries and refusal conditions &mdash; near the beginning of the system prompt, where they carry the most weight. Less critical formatting preferences can go toward the end. Models tend to follow instructions more reliably when the most important rules appear early and prominently.</p>
+        </div>
+
+        <!-- Quiz -->
+        <h2>Check Your Understanding</h2>
+
+        <div class="quiz" data-answer="c">
+          <h4>What is the primary advantage of prompt chaining over a single complex prompt?</h4>
+          <ul class="quiz-options">
+            <li class="quiz-option">
+              <label><input type="radio" name="quiz1" value="a"> It uses fewer tokens overall, reducing API costs</label>
+            </li>
+            <li class="quiz-option">
+              <label><input type="radio" name="quiz1" value="b"> It always produces longer, more detailed outputs</label>
+            </li>
+            <li class="quiz-option">
+              <label><input type="radio" name="quiz1" value="c"> Each step is simpler to debug, test, and improve independently</label>
+            </li>
+            <li class="quiz-option">
+              <label><input type="radio" name="quiz1" value="d"> It eliminates the need for guardrails or safety constraints</label>
+            </li>
+          </ul>
+          <div class="quiz-feedback" data-correct="Correct! The primary advantage of prompt chaining is modularity. Because each step in the chain has a single focused job, you can debug, test, and improve any individual step without affecting the others. If Step 2 produces incorrect analysis, you fix Step 2's prompt alone. This is far more efficient than trying to debug a monolithic prompt where multiple objectives are entangled." data-incorrect="Not quite. Think about the core benefit of breaking any complex process into smaller, independent stages. Prompt chaining does not necessarily reduce token usage (it may actually use more), it does not always produce longer output, and it certainly does not eliminate the need for guardrails. The key advantage is about maintainability and reliability of each individual step."></div>
+        </div>
+
+        <!-- Exercise -->
+        <h2>Practice Exercise</h2>
+
+        <div class="exercise">
+          <div class="exercise-header">
+            <h3>Design a 3-Step Prompt Chain</h3>
+            <p>You have been given the following task: "Given a job description and a resume, determine how well the candidate fits, identify gaps, and write a recommendation." Design a 3-step prompt chain to accomplish this. Write all 3 prompts, making sure each step produces structured output that the next step can consume.</p>
+          </div>
+          <div class="exercise-body">
+            <textarea class="exercise-area" id="exercise-9-1" placeholder="Write your 3-step prompt chain here. For each step, clearly label it (Step 1, Step 2, Step 3) and write the full prompt. Think about what output format each step should produce so the next step can use it effectively."></textarea>
+            <div class="exercise-hint">
+              <button class="btn-hint">Show Hint</button>
+              <div class="hint-content">
+                <p>Think about what each step needs to accomplish and what it needs to pass forward. Step 1 should extract and structure the raw data from both documents &mdash; what does the job require, and what does the candidate offer? Step 2 should perform the comparison &mdash; where does the candidate match, and where are the gaps? Step 3 takes that structured analysis and writes a human-readable recommendation. Use JSON as your intermediate format so each step's output is clean and unambiguous for the next step to consume.</p>
+              </div>
+            </div>
+            <div class="exercise-sample">
+              <button class="btn-sample">Show Sample Answer</button>
+              <div class="sample-content">
+<pre>--- STEP 1: Extract Requirements and Qualifications ---
+
+Read the job description and resume below. Extract the
+following information and return it as JSON.
+
+From the job description, extract:
+- "required_skills": list of required technical skills
+- "preferred_skills": list of preferred/nice-to-have skills
+- "min_experience_years": minimum years of experience required
+- "education_requirement": degree or certification required
+- "key_responsibilities": list of the top 5 responsibilities
+
+From the resume, extract:
+- "candidate_skills": list of all technical skills mentioned
+- "total_experience_years": total years of professional
+  experience
+- "education": highest degree and field of study
+- "relevant_roles": list of objects with "title", "company",
+  "duration", and "key_achievements" for each relevant role
+
+Job Description:
+[PASTE JOB DESCRIPTION]
+
+Resume:
+[PASTE RESUME]
+
+--- STEP 2: Analyze Fit and Identify Gaps ---
+
+Using the structured data below, analyze how well the
+candidate matches the job requirements. Return JSON with:
+
+- "skill_matches": list of required skills the candidate has
+- "skill_gaps": list of required skills the candidate lacks
+- "preferred_matches": list of preferred skills the candidate
+  has
+- "experience_assessment": object with "meets_minimum"
+  (boolean), "candidate_years" (number), "required_years"
+  (number), and "notes" (string)
+- "education_assessment": object with "meets_requirement"
+  (boolean) and "notes" (string)
+- "strengths": top 3 reasons this candidate is a good fit
+- "concerns": top 3 concerns or gaps
+- "overall_fit_score": a rating from 1-10 with a one-sentence
+  justification
+
+Extracted Data:
+[PASTE STEP 1 OUTPUT]
+
+--- STEP 3: Write Recommendation ---
+
+Using the fit analysis below, write a professional hiring
+recommendation in 200-300 words. Structure it as follows:
+
+1. Opening: One-sentence overall assessment (strong fit,
+   moderate fit, or weak fit) with the fit score.
+2. Strengths: A paragraph highlighting the candidate's
+   strongest qualifications for this role, citing specific
+   skills and experience.
+3. Gaps: A paragraph honestly addressing the skill gaps and
+   concerns, noting which are critical and which could be
+   addressed through training.
+4. Recommendation: A clear recommendation to proceed,
+   proceed with reservations, or pass, with a brief
+   justification.
+
+Keep the tone professional and objective. Support every
+claim with specific data from the analysis.
+
+Fit Analysis:
+[PASTE STEP 2 OUTPUT]</pre>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Lesson Navigation -->
+        <div class="lesson-nav">
+          <a href="08-iteration-refinement.html" class="nav-prev">&larr; Previous: Iteration &amp; Refinement</a>
+          <button class="btn-complete" data-lesson="09">Mark Complete</button>
+          <a href="10-real-world-applications.html" class="nav-next">Next: Real-World Applications &rarr;</a>
+        </div>
+      </article>
+    </div>
+  </main>
+  <script src="../js/main.js"></script>
+</body>
+</html>

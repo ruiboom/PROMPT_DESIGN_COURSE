@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lesson 5: Chain-of-Thought Reasoning — Prompt Design Course</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="logo"><a href="../index.html">Prompt Design Course</a></div>
+    <div class="header-controls">
+      <button class="btn-icon" id="sidebar-toggle" aria-label="Toggle sidebar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h18"/></svg></button>
+      <button class="btn-icon" id="theme-toggle" aria-label="Toggle theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></button>
+    </div>
+  </header>
+  <aside class="sidebar">
+    <div class="sidebar-section-title">Course</div>
+    <ul class="sidebar-nav">
+      <li><a href="../index.html" data-lesson="home"><span class="lesson-number">&bull;</span> Overview</a></li>
+      <li><a href="01-fundamentals.html" data-lesson="01"><span class="lesson-number">1</span> Fundamentals</a></li>
+      <li><a href="02-clarity-specificity.html" data-lesson="02"><span class="lesson-number">2</span> Clarity &amp; Specificity</a></li>
+      <li><a href="03-structured-prompts.html" data-lesson="03"><span class="lesson-number">3</span> Structured Prompts</a></li>
+      <li><a href="04-role-context.html" data-lesson="04"><span class="lesson-number">4</span> Role &amp; Context</a></li>
+      <li><a href="05-chain-of-thought.html" data-lesson="05"><span class="lesson-number">5</span> Chain of Thought</a></li>
+      <li><a href="06-few-shot-examples.html" data-lesson="06"><span class="lesson-number">6</span> Few-Shot Examples</a></li>
+      <li><a href="07-output-formatting.html" data-lesson="07"><span class="lesson-number">7</span> Output Formatting</a></li>
+      <li><a href="08-iteration-refinement.html" data-lesson="08"><span class="lesson-number">8</span> Iteration &amp; Refinement</a></li>
+      <li><a href="09-advanced-techniques.html" data-lesson="09"><span class="lesson-number">9</span> Advanced Techniques</a></li>
+      <li><a href="10-real-world-applications.html" data-lesson="10"><span class="lesson-number">10</span> Real-World Applications</a></li>
+    </ul>
+  </aside>
+  <main class="main-content">
+    <div class="lesson-progress"><div class="progress-fill"></div></div>
+    <div class="content-wrapper">
+      <article class="lesson-content">
+        <div class="lesson-header">
+          <div class="lesson-label">Lesson 5</div>
+          <h1>Chain-of-Thought Reasoning</h1>
+          <p class="lesson-description">How to encourage step-by-step reasoning for more accurate, reliable responses.</p>
+        </div>
+
+        <!-- Section 1: Why "Think Step by Step" Works -->
+        <h2>Why "Think Step by Step" Works</h2>
+
+        <p>In Lesson 1, we discussed how LLMs generate text one token at a time. Each token the model produces depends on every token that came before it &mdash; both your prompt and the model's own previous output. This sequential nature is the key to understanding why chain-of-thought prompting is so powerful.</p>
+
+        <p>When you ask a model for an immediate answer to a complex question, you are essentially asking it to jump straight to the conclusion without showing any intermediate work. The model must compress its entire reasoning process into a single leap from question to answer. For simple questions, this works fine. But for problems that involve multiple steps &mdash; arithmetic, logical deductions, weighing tradeoffs, analyzing evidence &mdash; skipping the intermediate steps dramatically increases the chance of errors.</p>
+
+        <p>Here is why: because LLMs are next-token predictors, the tokens they generate become part of the context for future tokens. When a model writes out a reasoning step like "The original price is $80, and 25% of $80 is $20," that intermediate calculation is now <em>in the context</em>. The model can use it to compute the next step correctly. Without that intermediate text, the model has to hold all the reasoning "in its head" implicitly, and it often stumbles.</p>
+
+        <p><strong>Chain-of-thought (CoT) prompting</strong> is the technique of asking the model to show its work &mdash; to reason through a problem step by step before arriving at a final answer. The term was popularized by research from Google, which demonstrated that simply adding the phrase "Let's think step by step" to a prompt could dramatically improve accuracy on math, logic, and multi-step reasoning tasks. In some benchmarks, CoT prompting nearly doubled the accuracy of the same model on the same questions.</p>
+
+        <p>The core insight is simple: by asking the model to externalize its reasoning, you give it a scratchpad. Each written-out step provides context that makes the next step more likely to be correct. You are not changing the model's capabilities &mdash; you are changing the conditions under which it generates its answer, and those conditions favor accuracy.</p>
+
+        <!-- Section 2: Basic Chain-of-Thought Techniques -->
+        <h2>Basic Chain-of-Thought Techniques</h2>
+
+        <p>The simplest form of CoT prompting requires almost no effort. You just add a short instruction that tells the model to reason before answering. Here are several phrasings that work well:</p>
+
+        <ul>
+          <li><strong>"Think step by step."</strong> &mdash; The classic phrase. Short, effective, and widely tested.</li>
+          <li><strong>"Let's work through this carefully."</strong> &mdash; A softer variant that achieves the same result.</li>
+          <li><strong>"Explain your reasoning before giving your final answer."</strong> &mdash; This explicitly separates the reasoning from the conclusion, which helps you verify the logic.</li>
+          <li><strong>"Walk me through your thought process."</strong> &mdash; Good when you want to understand how the model arrived at its answer, not just what the answer is.</li>
+          <li><strong>"Consider each factor one at a time, then reach your conclusion."</strong> &mdash; Useful for analysis and decision-making tasks where multiple variables are in play.</li>
+        </ul>
+
+        <p>These simple phrases work because they change the pattern of output the model expects to generate. Instead of predicting a short answer directly, the model predicts a longer sequence of reasoning followed by an answer &mdash; and that longer sequence provides the intermediate context it needs to be accurate.</p>
+
+        <p>For more control, you can explicitly structure the reasoning steps you want the model to follow. Instead of a generic "think step by step," you can outline the specific stages of analysis you expect:</p>
+
+        <div class="code-block">
+          <div class="code-block-header">
+            <span class="label">Structured Reasoning Steps</span>
+            <button class="btn-copy">Copy</button>
+          </div>
+<pre><code>A company's revenue was $2.4M in Q1 and $3.1M in Q2. Operating
+costs were $1.8M in Q1 and $2.0M in Q2. They hired 12 new
+employees in Q2 at an average salary of $75K per year.
+
+Analyze this situation by following these steps:
+
+Step 1: Calculate the profit for each quarter.
+Step 2: Calculate the profit growth rate from Q1 to Q2.
+Step 3: Estimate the quarterly cost of the new hires.
+Step 4: Assess whether the revenue growth justifies the
+        increased headcount costs.
+Step 5: Provide your overall assessment in 2-3 sentences.</code></pre>
+        </div>
+
+        <p>This approach is more work than a simple "think step by step," but it gives you precise control over the model's reasoning process. You are not just asking the model to think &mdash; you are telling it exactly <em>what</em> to think about and in what order. This is especially valuable when you know the correct analytical framework for a problem and want to make sure the model follows it.</p>
+
+        <!-- Section 3: Extended Thinking and Scratchpads -->
+        <h2>Extended Thinking and Scratchpads</h2>
+
+        <p>Sometimes you want the model to reason extensively but only present a clean, concise final answer. This is where the scratchpad technique comes in. You instruct the model to do its thinking inside designated tags, and then produce its polished answer outside those tags. The thinking serves as working memory; the answer is what the user actually sees.</p>
+
+        <div class="code-block">
+          <div class="code-block-header">
+            <span class="label">Scratchpad with &lt;thinking&gt; Tags</span>
+            <button class="btn-copy">Copy</button>
+          </div>
+<pre><code>You are a senior financial analyst. A client asks:
+
+"Should I refinance my mortgage? I currently have a 30-year
+fixed rate at 6.5% with 22 years remaining and a balance of
+$285,000. I can refinance to a 20-year fixed at 5.1% with
+$4,200 in closing costs."
+
+Think through this problem inside &lt;thinking&gt; tags. Consider
+monthly payment changes, total interest saved, break-even
+point on closing costs, and any risks. Then provide your
+recommendation outside the tags in a clear, concise paragraph
+that a non-financial person can understand.</code></pre>
+        </div>
+
+        <p>With this approach, the model will produce something like:</p>
+
+        <ul>
+          <li>A <code>&lt;thinking&gt;</code> block containing detailed calculations: monthly payment comparisons, total interest over the life of each loan, how many months it takes to recoup the closing costs, and an analysis of whether the shorter term creates cash flow risk.</li>
+          <li>A final paragraph outside the tags that distills all of that analysis into a clear recommendation the client can act on.</li>
+        </ul>
+
+        <p>The scratchpad technique is powerful for several reasons. First, it lets the model reason as thoroughly as it needs to without cluttering the final output. Second, it gives you a way to audit the reasoning &mdash; you can read the thinking block to verify the logic is sound. Third, in applications where you are presenting the model's output to end users, you can programmatically strip out the thinking tags and only show the clean answer.</p>
+
+        <p>You can use any tag names you like &mdash; <code>&lt;thinking&gt;</code>, <code>&lt;scratchpad&gt;</code>, <code>&lt;analysis&gt;</code>, <code>&lt;reasoning&gt;</code> &mdash; as long as you are consistent and the model understands that the tags are for its internal work.</p>
+
+        <div class="callout callout-note">
+          <div class="callout-title">Note</div>
+          <p>Claude's extended thinking feature (available in the API) automatically does chain-of-thought reasoning internally. The model reasons through the problem in a dedicated thinking step before generating its visible response. But explicit CoT prompting still helps in regular conversations where extended thinking is not enabled, and it gives you control over what specific reasoning steps the model takes.</p>
+        </div>
+
+        <!-- Section 4: When to Use (and Not Use) CoT -->
+        <h2>When to Use (and Not Use) Chain-of-Thought</h2>
+
+        <p>Chain-of-thought prompting is not a universal improvement. It is a tool, and like any tool, it has situations where it shines and situations where it adds unnecessary overhead. Understanding when to deploy it is just as important as knowing how.</p>
+
+        <h3>Use CoT For</h3>
+        <ul>
+          <li><strong>Math and arithmetic:</strong> Word problems, calculations with multiple steps, unit conversions, financial computations. CoT nearly eliminates careless arithmetic errors.</li>
+          <li><strong>Logical reasoning:</strong> Puzzles, syllogisms, if-then chains, anything that requires tracking premises and drawing conclusions.</li>
+          <li><strong>Complex analysis:</strong> Comparing multiple options, weighing pros and cons, evaluating evidence, making recommendations based on several factors.</li>
+          <li><strong>Debugging code:</strong> Tracing through execution flow, identifying where logic breaks down, reasoning about edge cases.</li>
+          <li><strong>Multi-step tasks:</strong> Any problem where the answer to step 2 depends on the result of step 1. Without CoT, the model might skip a step and produce an incorrect final result.</li>
+          <li><strong>Decision-making:</strong> When the model needs to consider multiple criteria, CoT ensures it actually evaluates each one rather than jumping to a conclusion.</li>
+        </ul>
+
+        <h3>Skip CoT For</h3>
+        <ul>
+          <li><strong>Simple factual queries:</strong> "What is the capital of France?" requires no reasoning. The model knows the answer directly.</li>
+          <li><strong>Creative writing:</strong> Asking a model to "think step by step" before writing a poem or story can actually make the output feel stilted and over-analyzed. Creativity benefits from fluency, not deliberation.</li>
+          <li><strong>Straightforward formatting:</strong> "Convert this CSV to a Markdown table" is a mechanical transformation. No reasoning is needed.</li>
+          <li><strong>Simple retrieval:</strong> "List the planets in the solar system" does not benefit from step-by-step thinking.</li>
+        </ul>
+
+        <p>There is also a practical tradeoff to consider: CoT adds length. The model uses more tokens to produce its reasoning, which means longer responses, higher costs (in API usage), and more time to generate. You are trading tokens for accuracy. For tasks where accuracy is critical &mdash; financial calculations, medical reasoning, legal analysis &mdash; that trade is almost always worth it. For tasks where speed and brevity matter more than precision, you might skip it.</p>
+
+        <div class="callout callout-tip">
+          <div class="callout-title">Tip</div>
+          <p>For critical decisions, ask the model to argue both sides before reaching a conclusion. This "deliberation" technique often produces more balanced, accurate results. For example: "Before giving your recommendation, first make the strongest case FOR option A, then make the strongest case FOR option B, then explain which you would choose and why." This forces the model to genuinely consider alternatives rather than anchoring on its first instinct.</p>
+        </div>
+
+        <!-- Comparison: Direct Answer vs. Chain-of-Thought -->
+        <h2>Seeing CoT in Action</h2>
+
+        <p>The best way to understand the impact of chain-of-thought is to see the same problem solved with and without it. Consider this math word problem:</p>
+
+        <p><em>A bookstore sells a novel for $24. On Tuesday, they offer a 15% discount. A loyalty member gets an additional $2 off after the discount. If a loyalty member buys 3 copies on Tuesday, how much do they pay in total?</em></p>
+
+        <div class="comparison">
+          <div class="comparison-side before">
+            <div class="comparison-label">Direct Answer (No CoT)</div>
+<pre>Prompt: "A bookstore sells a novel for
+$24. On Tuesday, they offer a 15%
+discount. A loyalty member gets an
+additional $2 off after the discount.
+If a loyalty member buys 3 copies on
+Tuesday, how much do they pay?"
+
+Model response: "The total is $57.60."
+
+This is WRONG. The model attempted to
+calculate 24 * 0.85 * 3 = $61.20 and
+may have subtracted $2 only once
+or miscalculated entirely. Without
+showing its work, it jumped to an
+incorrect number.</pre>
+          </div>
+          <div class="comparison-side after">
+            <div class="comparison-label">With Chain-of-Thought</div>
+<pre>Prompt: "...same problem... Think
+through this step by step."
+
+Model response:
+"Step 1: Original price = $24
+Step 2: 15% discount = $24 * 0.15
+       = $3.60
+Step 3: Price after discount =
+       $24 - $3.60 = $20.40
+Step 4: Loyalty discount = $20.40
+       - $2.00 = $18.40 per book
+Step 5: 3 copies = $18.40 * 3
+       = $55.20
+
+The loyalty member pays $55.20."
+
+This is CORRECT. Each step builds
+on the previous one, and the model
+can verify its arithmetic as it goes.</pre>
+          </div>
+        </div>
+
+        <p>The difference is stark. In the direct-answer version, the model collapsed all the steps into a single calculation and made an error. In the CoT version, it broke the problem into five clear steps, and each step was simple enough to get right. This is the fundamental mechanism: CoT decomposes hard problems into easy subproblems.</p>
+
+        <!-- Quiz -->
+        <h2>Check Your Understanding</h2>
+
+        <div class="quiz" data-answer="b">
+          <h4>When is chain-of-thought prompting LEAST useful?</h4>
+          <ul class="quiz-options">
+            <li class="quiz-option">
+              <label><input type="radio" name="quiz1" value="a"> When solving a multi-step math word problem</label>
+            </li>
+            <li class="quiz-option">
+              <label><input type="radio" name="quiz1" value="b"> When asking for a simple factual recall like "What is the capital of France?"</label>
+            </li>
+            <li class="quiz-option">
+              <label><input type="radio" name="quiz1" value="c"> When debugging a complex piece of code</label>
+            </li>
+            <li class="quiz-option">
+              <label><input type="radio" name="quiz1" value="d"> When comparing the pros and cons of two business strategies</label>
+            </li>
+          </ul>
+          <div class="quiz-feedback" data-correct="Correct! Simple factual recall questions like 'What is the capital of France?' do not require any reasoning. The model knows the answer directly, so asking it to think step by step adds unnecessary length without improving accuracy. CoT is most valuable for problems that involve multiple reasoning steps." data-incorrect="Not quite. Think about which of these tasks requires the least amount of reasoning. Chain-of-thought is designed for problems with multiple steps or complex logic. Which option involves no reasoning at all &mdash; just retrieving a known fact?"></div>
+        </div>
+
+        <!-- Exercise -->
+        <h2>Practice Exercise</h2>
+
+        <div class="exercise">
+          <div class="exercise-header">
+            <h3>Write a Chain-of-Thought Prompt</h3>
+            <p>Here is a complex scenario that involves multiple calculations: "A store has a 25% off sale, then applies an additional 10% loyalty discount on the already-reduced price. Sales tax is 8%, applied after all discounts. An item originally costs $80. What is the final price the customer pays?" Your task is to write a prompt that encourages the model to solve this step by step, showing its work clearly before arriving at the final answer.</p>
+          </div>
+          <div class="exercise-body">
+            <textarea class="exercise-area" id="exercise-5-1" placeholder="Write your chain-of-thought prompt here. Think about how to instruct the model to break the problem into clear, sequential steps and show its work before giving the final answer."></textarea>
+            <div class="exercise-hint">
+              <button class="btn-hint">Show Hint</button>
+              <div class="hint-content">
+                <p>There are several approaches you can take. You could simply append "Think step by step" to the problem. But for a stronger prompt, try explicitly naming each calculation step the model should perform: (1) apply the 25% discount, (2) apply the 10% loyalty discount to the reduced price, (3) calculate the tax on the post-discount price, (4) add the tax to get the final total. You could also use the scratchpad technique with <code>&lt;thinking&gt;</code> tags to separate the reasoning from the final answer.</p>
+              </div>
+            </div>
+            <div class="exercise-sample">
+              <button class="btn-sample">Show Sample Answer</button>
+              <div class="sample-content">
+<pre>A store has a 25% off sale, then applies an additional 10%
+loyalty discount on the already-reduced price. Sales tax is
+8%, applied after all discounts. An item originally costs $80.
+
+Work through this problem step by step:
+
+Step 1: Calculate the price after the 25% sale discount.
+Step 2: Calculate the price after the additional 10% loyalty
+        discount is applied to the Step 1 result.
+Step 3: Calculate the 8% sales tax on the discounted price
+        from Step 2.
+Step 4: Add the tax to the discounted price to find the
+        final total.
+
+Show your arithmetic for each step, then state the final
+price the customer pays.
+
+---
+
+Alternative approach using scratchpad tags:
+
+Solve the following problem. Do all of your calculations
+inside &lt;thinking&gt; tags, showing each step clearly. Then
+state only the final price outside the tags.
+
+"A store has a 25% off sale, then an additional 10% loyalty
+discount on the reduced price. Tax is 8% after all discounts.
+The item costs $80. What does the customer pay?"
+
+---
+
+Expected answer walkthrough:
+Step 1: $80 * 0.25 = $20 discount. $80 - $20 = $60.
+Step 2: $60 * 0.10 = $6 discount. $60 - $6 = $54.
+Step 3: $54 * 0.08 = $4.32 tax.
+Step 4: $54 + $4.32 = $58.32.
+The customer pays $58.32.</pre>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Lesson Navigation -->
+        <div class="lesson-nav">
+          <a href="04-role-context.html" class="nav-prev">&larr; Previous: Role &amp; Context</a>
+          <button class="btn-complete" data-lesson="05">Mark Complete</button>
+          <a href="06-few-shot-examples.html" class="nav-next">Next: Few-Shot Examples &rarr;</a>
+        </div>
+      </article>
+    </div>
+  </main>
+  <script src="../js/main.js"></script>
+</body>
+</html>

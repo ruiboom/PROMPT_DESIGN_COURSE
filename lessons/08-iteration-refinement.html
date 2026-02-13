@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lesson 8: Iteration &amp; Refinement &mdash; Prompt Design Course</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="logo"><a href="../index.html">Prompt Design Course</a></div>
+    <div class="header-controls">
+      <button class="btn-icon" id="sidebar-toggle" aria-label="Toggle sidebar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h18"/></svg>
+      </button>
+      <button class="btn-icon" id="theme-toggle" aria-label="Toggle theme">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <aside class="sidebar">
+    <div class="sidebar-section-title">Course</div>
+    <ul class="sidebar-nav">
+      <li><a href="../index.html" data-lesson="home"><span class="lesson-number">&bull;</span> Overview</a></li>
+      <li><a href="01-fundamentals.html" data-lesson="01"><span class="lesson-number">1</span> Fundamentals</a></li>
+      <li><a href="02-clarity-specificity.html" data-lesson="02"><span class="lesson-number">2</span> Clarity &amp; Specificity</a></li>
+      <li><a href="03-structured-prompts.html" data-lesson="03"><span class="lesson-number">3</span> Structured Prompts</a></li>
+      <li><a href="04-role-context.html" data-lesson="04"><span class="lesson-number">4</span> Role &amp; Context</a></li>
+      <li><a href="05-chain-of-thought.html" data-lesson="05"><span class="lesson-number">5</span> Chain of Thought</a></li>
+      <li><a href="06-few-shot-examples.html" data-lesson="06"><span class="lesson-number">6</span> Few-Shot Examples</a></li>
+      <li><a href="07-output-formatting.html" data-lesson="07"><span class="lesson-number">7</span> Output Formatting</a></li>
+      <li><a href="08-iteration-refinement.html" data-lesson="08"><span class="lesson-number">8</span> Iteration &amp; Refinement</a></li>
+      <li><a href="09-advanced-techniques.html" data-lesson="09"><span class="lesson-number">9</span> Advanced Techniques</a></li>
+      <li><a href="10-real-world-applications.html" data-lesson="10"><span class="lesson-number">10</span> Real-World Applications</a></li>
+    </ul>
+  </aside>
+
+  <main class="main-content">
+    <div class="lesson-progress"><div class="progress-fill"></div></div>
+    <div class="content-wrapper">
+      <article class="lesson-content">
+        <div class="lesson-header">
+          <div class="lesson-label">Lesson 8</div>
+          <h1>Iteration &amp; Refinement</h1>
+          <p class="lesson-description">How to systematically improve prompts through testing, diagnosing failures, and iterative adjustment.</p>
+        </div>
+
+        <!-- SECTION: The Prompt Development Loop -->
+        <h2>The Prompt Development Loop</h2>
+
+        <p>If there is one misconception that holds back prompt engineers more than any other, it is the belief that a great prompt should work perfectly on the first try. It almost never does. Prompt engineering is fundamentally an <strong>iterative process</strong> &mdash; you write a draft, test it, evaluate the output, figure out what went wrong, make a targeted adjustment, and run it again. The best prompts in production today are not the result of a single flash of inspiration. They are the product of dozens of careful refinements.</p>
+
+        <p>Think of it as the prompt development loop:</p>
+
+        <ol>
+          <li><strong>Write</strong> an initial prompt based on your understanding of the task.</li>
+          <li><strong>Test</strong> it with real or representative inputs.</li>
+          <li><strong>Evaluate</strong> the output critically. Does it meet your requirements? Where does it fall short?</li>
+          <li><strong>Diagnose</strong> the specific failure. Is the problem with clarity, structure, constraints, or missing context?</li>
+          <li><strong>Adjust</strong> the prompt to address the diagnosed issue &mdash; and only that issue.</li>
+          <li><strong>Repeat</strong> until the output consistently meets your quality bar.</li>
+        </ol>
+
+        <p>This loop is not a sign that you are doing something wrong. It is how prompt engineering works. Even experienced practitioners rarely nail a complex prompt in one pass. What separates an expert from a beginner is not the ability to write a perfect first draft &mdash; it is the speed and discipline with which they move through the loop.</p>
+
+        <p>One habit that will accelerate your iteration dramatically is <strong>keeping a log</strong>. Every time you modify a prompt, record what you changed, why you changed it, and what the effect was. This serves two purposes: it prevents you from accidentally undoing a fix that worked, and it builds your intuition over time about which kinds of changes solve which kinds of problems.</p>
+
+        <div class="callout callout-note">
+          <div class="callout-title">Note</div>
+          <p>Keep a "prompt journal" &mdash; a simple document where you record your prompt versions, what worked, and what didn't. This saves you from repeating mistakes and helps you build a personal playbook of reliable patterns. A simple spreadsheet with columns for version number, change description, and result quality works well.</p>
+        </div>
+
+        <!-- SECTION: Diagnosing Failure Modes -->
+        <h2>Diagnosing Failure Modes</h2>
+
+        <p>When a prompt produces unsatisfactory output, the temptation is to scrap everything and start over. Resist that urge. Instead, train yourself to identify <strong>which specific failure mode</strong> you are seeing. Different failures have different causes, and once you know the cause, the fix is usually straightforward.</p>
+
+        <p>Here are the five most common failure modes, what causes them, and how to address each one:</p>
+
+        <p><strong>1. Too Verbose.</strong> The model is over-explaining, padding with unnecessary context, or restating the question before answering. This is the most frequent complaint, and it usually happens because the prompt contains no length constraints. The model defaults to thoroughness when it has no signal about how concise to be. The fix is to add explicit length constraints: "Keep your response under 100 words," "Answer in 2&ndash;3 sentences," or "Be concise &mdash; no introductions, no conclusions."</p>
+
+        <p><strong>2. Off-Topic.</strong> The model understood the general area but answered a different question than the one you asked. This typically means your instructions were ambiguous, or the task was embedded in so much context that the model lost sight of the actual request. The fix is to clarify your core instruction, move it to a more prominent position (beginning or end of the prompt), and strip away any context that is not directly relevant to the task.</p>
+
+        <p><strong>3. Wrong Format.</strong> The model produced good content but ignored your formatting instructions &mdash; it gave you prose instead of JSON, or a numbered list instead of a table. Format instructions are surprisingly easy for the model to overlook, especially if they are buried in a long prompt. The fix is to make format instructions more explicit, move them to the end of the prompt (closer to where the model starts generating), and provide a concrete example of the desired output format.</p>
+
+        <p><strong>4. Hallucinations.</strong> The model stated something as fact that is incorrect or fabricated. This happens most often when the model is asked about topics where its training data is sparse, or when it is encouraged to fill in gaps without being told it is acceptable to say "I don't know." The fix is to add grounding constraints: "Only use the information provided in the context below," "If you are unsure, say so explicitly," or "Cite the specific source for each claim."</p>
+
+        <p><strong>5. Too Generic.</strong> The output is technically correct but reads like boilerplate. It could apply to any situation and does not engage with the specifics of your input. This usually means the prompt lacks specificity or examples of the level of depth and detail you expect. The fix is to add specificity to your instructions, provide an example of high-quality output, or add context that forces the model to engage with particular details.</p>
+
+        <p>The key diagnostic question to ask yourself is: <strong>"Is the problem with what the model said, or how it said it?"</strong> If the content is wrong, you have a clarity or grounding problem. If the content is right but the presentation is wrong, you have a formatting or constraint problem. This distinction guides you toward the right category of fix.</p>
+
+        <div class="callout callout-tip">
+          <div class="callout-title">Tip</div>
+          <p>When a prompt fails, resist the urge to rewrite everything. Change one thing at a time. If you change five things at once, you won't know which fix actually worked &mdash; and you may accidentally introduce new problems while solving the original one.</p>
+        </div>
+
+        <!-- SECTION: Adjustment Strategies -->
+        <h2>Adjustment Strategies</h2>
+
+        <p>Once you have diagnosed the failure mode, you need a toolkit of adjustment strategies. Here are the most reliable ones, ordered roughly from smallest change to largest:</p>
+
+        <p><strong>Add constraints.</strong> Constraints are the simplest and most surgical adjustment. They tell the model what <em>not</em> to do, which is often more effective than trying to describe exactly what you want. Examples: "Do NOT include an introduction or conclusion," "Keep it under 150 words," "Do not use bullet points," "Do not mention competitors by name." Negative constraints are especially useful for trimming verbosity and eliminating unwanted patterns.</p>
+
+        <p><strong>Add positive examples.</strong> Show the model exactly what a good output looks like. Even a single example of the desired format and depth can transform the quality of the response. This is especially effective for fixing "too generic" and "wrong format" failures. The model can pattern-match against a concrete example far more reliably than it can interpret abstract instructions.</p>
+
+        <p><strong>Add negative examples.</strong> Sometimes it is easier to show the model what you <em>do not</em> want. Include an example of a bad response and label it explicitly: "Here is an example of the kind of response I do NOT want. It is too vague and uses filler language." This technique is particularly useful when the model keeps producing a specific unwanted pattern that is hard to describe in the abstract.</p>
+
+        <p><strong>Rephrase instructions.</strong> If the model is consistently misunderstanding a particular instruction, try saying the same thing in different words. Language models are sensitive to phrasing. "Summarize the key points" might yield a different result than "Extract the three most important takeaways" or "What are the main ideas? List them briefly." Do not assume that your first phrasing was the clearest possible expression of your intent.</p>
+
+        <p><strong>Break complex prompts into smaller steps.</strong> If you have a prompt that asks the model to do five things at once and it consistently botches one of them, consider splitting the task into sequential prompts. Have the model complete step one, then feed that output into a second prompt for step two. This reduces cognitive load on the model and gives you the ability to inspect and correct intermediate results. We will cover this technique in depth in the next lesson on Advanced Techniques.</p>
+
+        <p>Here is a real-world example showing how a prompt evolves through three iterations of targeted adjustment. Notice how each version addresses a specific diagnosed problem without rewriting the entire prompt:</p>
+
+        <div class="code-block">
+          <div class="code-block-header">
+            <span class="label">Prompt Evolution &mdash; Three Iterations</span>
+            <button class="btn-copy">Copy</button>
+          </div>
+<pre><code># VERSION 1 (First draft)
+# Problem: Output was a 400-word essay with no structure.
+
+Explain the pros and cons of remote work.
+
+# -----------------------------------------------
+
+# VERSION 2 (Added format and length constraints)
+# Change: Added explicit format and word limit.
+# Why: Version 1 had no constraints, so the model
+#      defaulted to a long, unstructured essay.
+
+Explain the pros and cons of remote work.
+Format your response as two sections with bullet points:
+- "Pros" with 3-4 bullet points
+- "Cons" with 3-4 bullet points
+Keep each bullet to one sentence. Total response
+under 150 words.
+
+# -----------------------------------------------
+
+# VERSION 3 (Added audience, depth, and examples)
+# Change: Specified audience, added context, included
+#         an example bullet for tone and depth.
+# Why: Version 2 had the right format but bullets
+#      were generic and shallow ("flexibility is nice").
+
+You are advising a startup founder who is deciding
+whether to adopt a fully remote policy for a 30-person
+engineering team.
+
+Explain the pros and cons of remote work.
+
+Format:
+- "Pros" section: 3-4 bullet points
+- "Cons" section: 3-4 bullet points
+
+Each bullet should be one specific, concrete sentence
+grounded in real tradeoffs, not generic platitudes.
+
+Example bullet (for tone and depth):
+"Remote work eliminates commute time, giving engineers
+an average of 1-2 extra hours per day that often
+translates into deeper focus blocks."
+
+Keep total response under 150 words.
+Do not include an introduction or conclusion.</code></pre>
+        </div>
+
+        <p>Each version in the evolution above addressed exactly one diagnosed problem. Version 1 was too long and unstructured, so version 2 added format and length constraints. Version 2 had the right structure but generic content, so version 3 added audience context and a tone example. This is the discipline of iterative refinement: <strong>one fix per iteration, test, then move on to the next issue</strong>.</p>
+
+        <!-- SECTION: A/B Testing Prompts -->
+        <h2>A/B Testing Prompts</h2>
+
+        <p>As your prompts become more polished, the differences between versions become subtler. At this point, gut feeling is no longer a reliable guide. You need a more systematic approach: <strong>A/B testing</strong>.</p>
+
+        <p>The concept is simple. You take two versions of a prompt and run them against the same set of inputs. Then you compare the outputs side by side, evaluating them against your quality criteria. The version that produces consistently better results wins.</p>
+
+        <p>There are three principles that make A/B testing effective:</p>
+
+        <p><strong>Change only one variable at a time.</strong> If version A and version B differ in three ways, and version B is better, you do not know which of the three changes was responsible. Isolate a single variable &mdash; a different instruction phrasing, a new constraint, the addition of an example &mdash; and test that variable in isolation. This is the most important discipline in prompt testing, and the one most frequently violated.</p>
+
+        <p><strong>Use a consistent test set.</strong> Build a small collection of 5&ndash;10 representative inputs that cover the range of scenarios your prompt needs to handle, including edge cases. Run every prompt version against this same test set. This prevents you from being fooled by a version that works well on one lucky example but fails on others. Your test set should include at least one "easy" input, one "hard" input, and one edge case.</p>
+
+        <p><strong>Define your evaluation criteria before you test.</strong> Decide in advance what "good" looks like. Is it accuracy? Conciseness? Correct formatting? Appropriate tone? Write these criteria down so you can evaluate consistently across versions instead of shifting your standards mid-test.</p>
+
+        <p>Here is a side-by-side comparison showing the kind of difference that A/B testing can reveal. Both prompts ask for the same thing, but the refined version produces dramatically better output:</p>
+
+        <div class="comparison">
+          <div class="comparison-side before">
+            <div class="comparison-label">Version 1 &mdash; Unrefined</div>
+<pre>Prompt:
+"Tell me about the differences between
+Python and JavaScript."
+
+Typical output:
+"Python and JavaScript are two popular
+programming languages. Python is known
+for its simplicity and readability, making
+it a great choice for beginners. It is
+widely used in data science, machine
+learning, and web development. JavaScript,
+on the other hand, is the language of the
+web. It runs in browsers and is essential
+for front-end development. Both languages
+have large communities and extensive
+libraries..."
+
+(Continues for 300+ words with generic
+observations and no clear structure.)</pre>
+          </div>
+          <div class="comparison-side after">
+            <div class="comparison-label">Version 3 &mdash; Refined</div>
+<pre>Prompt:
+"Compare Python and JavaScript for a
+developer choosing a language for a
+full-stack web app. Cover: learning
+curve, ecosystem, performance, and
+hiring market. Use a table format.
+Keep it under 120 words."
+
+Typical output:
+| Criterion     | Python         | JavaScript    |
+|---------------|----------------|---------------|
+| Learning curve| Gentle syntax  | Moderate;     |
+|               |                | async can     |
+|               |                | confuse       |
+| Ecosystem     | Django, Flask; | Node, React,  |
+|               | strong for     | Next; dominant|
+|               | backend + data | full-stack     |
+| Performance   | Slower runtime;| V8 is fast;   |
+|               | fine for most  | non-blocking   |
+|               | web apps       | I/O scales    |
+| Hiring market | High demand in | Highest demand|
+|               | data/ML roles  | for web roles |
+
+(Concise, structured, actionable.)</pre>
+          </div>
+        </div>
+
+        <p>The comparison above makes the value of iteration unmistakable. The first prompt produced a generic, rambling response because it lacked specificity, format instructions, constraints, and audience context. The refined version added all four, and the output is dramatically more useful. A/B testing makes this kind of improvement visible and measurable.</p>
+
+        <p>In professional settings, teams often maintain a <strong>prompt evaluation spreadsheet</strong> where each row is a test input, each column is a prompt version, and cells contain scores on criteria like accuracy, format compliance, and relevance. This approach turns prompt refinement from an art into a repeatable, data-driven process.</p>
+
+        <!-- QUIZ -->
+        <div class="quiz" data-answer="3">
+          <h4>Knowledge Check</h4>
+          <p>Your prompt produces correct information but in the wrong format. What should you try first?</p>
+          <ul class="quiz-options">
+            <li class="quiz-option"><label><input type="radio" name="q8-1" value="1"> Rewrite the entire prompt from scratch with a completely different approach.</label></li>
+            <li class="quiz-option"><label><input type="radio" name="q8-1" value="2"> Add more background context about the topic so the model understands better.</label></li>
+            <li class="quiz-option"><label><input type="radio" name="q8-1" value="3"> Add a concrete example of the desired output format to the prompt.</label></li>
+            <li class="quiz-option"><label><input type="radio" name="q8-1" value="4"> Switch to a different language model that is better at formatting.</label></li>
+          </ul>
+          <div class="quiz-feedback" data-correct="Correct! When the content is right but the format is wrong, the most effective first step is to show the model exactly what the output should look like by providing a concrete example. Models are excellent at pattern-matching against examples, and this is almost always more effective than rephrasing abstract format instructions." data-incorrect="Not quite. If the information is correct but the format is wrong, the problem is specifically with format instructions, not with the model's understanding of the topic. The most targeted fix is to provide a concrete example of the desired format. Rewriting everything or switching models is overkill for a formatting issue. Try again!"></div>
+        </div>
+
+        <!-- EXERCISE -->
+        <div class="exercise">
+          <div class="exercise-header">
+            <h3>Exercise: Diagnose and Fix a Broken Prompt</h3>
+            <p>The prompt below asks the model to compare two project management tools, but it produces poor results &mdash; a wall of unstructured text that is too long, misses key comparison criteria, and reads like generic marketing copy. Your task is to diagnose the specific problems and write an improved version.</p>
+          </div>
+          <div class="exercise-body">
+            <p><strong>The broken prompt:</strong></p>
+            <pre style="white-space: pre-wrap; padding: 1rem; border-radius: 6px; background: var(--bg-secondary); margin-bottom: 1rem;">Compare Asana and Trello for me. I want to know which one is better and why. Tell me everything about both tools and help me decide which one to use. Be thorough and detailed.</pre>
+            <p><strong>Typical output from this prompt:</strong> A 500+ word essay that starts with the history of both companies, provides vague generalizations like "Trello is great for simple projects" and "Asana is more powerful," does not address any specific comparison criteria, has no structure or formatting, and ends without a clear recommendation.</p>
+            <p><strong>Step 1:</strong> List the specific problems you see in this prompt (the failure modes).</p>
+            <textarea class="exercise-area" id="ex-08-diagnosis" rows="5" placeholder="List the failure modes you can identify in the broken prompt. What specifically is causing the poor output?"></textarea>
+            <p><strong>Step 2:</strong> Write an improved version of the prompt that addresses each problem.</p>
+            <textarea class="exercise-area" id="ex-08-fix" rows="10" placeholder="Write your refined prompt here. Address each failure mode you identified above with a specific fix."></textarea>
+          </div>
+          <div class="exercise-hint">
+            <button class="btn-hint">Show Hint</button>
+            <div class="hint-content">
+              <p>Look for these specific failure modes in the broken prompt:</p>
+              <ul>
+                <li><strong>No length constraints</strong> &mdash; "Be thorough and detailed" actively encourages verbosity.</li>
+                <li><strong>No structure or format</strong> &mdash; there is no instruction about how to organize the comparison (table, bullet points, sections?).</li>
+                <li><strong>No specific criteria</strong> &mdash; "Tell me everything" gives the model no focus. What aspects actually matter for your decision?</li>
+                <li><strong>No audience context</strong> &mdash; the model does not know what kind of team you have, what your budget is, or what you need the tool for.</li>
+                <li><strong>Vague ask</strong> &mdash; "which one is better" is subjective without criteria to evaluate against.</li>
+              </ul>
+              <p>For your fix, try adding: specific comparison criteria, a table or structured format, a word limit, context about your use case, and a request for a concrete recommendation based on defined criteria.</p>
+            </div>
+          </div>
+          <div class="exercise-sample">
+            <button class="btn-sample">Show Sample Answer</button>
+            <div class="sample-content">
+<strong>Diagnosis of failure modes:</strong>
+<ol>
+  <li><strong>Too verbose (encouraged by the prompt itself):</strong> The phrase "be thorough and detailed" and "tell me everything" actively push the model toward a long, padded response. There are no length constraints.</li>
+  <li><strong>No structure:</strong> The prompt does not specify any output format, so the model defaults to an unstructured essay.</li>
+  <li><strong>No specific criteria:</strong> "Compare" and "tell me everything" are too vague. The model picks random aspects to discuss instead of the ones that actually matter for a decision.</li>
+  <li><strong>No audience context:</strong> The model does not know what kind of team will use the tool, how big the team is, or what workflows matter, so it falls back on generic marketing language.</li>
+  <li><strong>Too generic:</strong> Without specifics to anchor to, every statement ends up being something you could find on either product's homepage.</li>
+</ol>
+
+<strong>Improved prompt:</strong>
+<pre>I manage a 12-person marketing team that currently tracks
+campaigns across spreadsheets. We need a project management
+tool and are deciding between Asana and Trello.
+
+Compare them across these five criteria:
+1. Ease of onboarding for non-technical users
+2. Task dependencies and timeline views
+3. Integrations with Slack, Google Drive, and HubSpot
+4. Pricing for a team of 12 on a paid plan
+5. Suitability for managing multi-step campaign workflows
+
+Format your response as a comparison table with one row per
+criterion, a column for each tool, and a brief note in each
+cell (1-2 sentences max).
+
+After the table, give a one-paragraph recommendation (3-4
+sentences) for which tool better fits this specific use case
+and why.
+
+Do not include company history, general overviews, or
+marketing language. Focus only on practical differences
+that affect the decision.</pre>
+            </div>
+          </div>
+        </div>
+
+        <div class="lesson-nav">
+          <a href="07-output-formatting.html" class="nav-prev">&larr; Previous: Output Formatting</a>
+          <button class="btn-complete" data-lesson="08">Mark Complete</button>
+          <a href="09-advanced-techniques.html" class="nav-next">Next: Advanced Techniques &rarr;</a>
+        </div>
+      </article>
+    </div>
+  </main>
+  <script src="../js/main.js"></script>
+</body>
+</html>

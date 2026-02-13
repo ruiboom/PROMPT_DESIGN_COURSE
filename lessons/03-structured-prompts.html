@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lesson 3: Structured Prompts — Prompt Design Course</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="logo"><a href="../index.html">Prompt Design Course</a></div>
+    <div class="header-controls">
+      <button class="btn-icon" id="sidebar-toggle" aria-label="Toggle sidebar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h18"/></svg>
+      </button>
+      <button class="btn-icon" id="theme-toggle" aria-label="Toggle theme">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <aside class="sidebar">
+    <div class="sidebar-section-title">Course</div>
+    <ul class="sidebar-nav">
+      <li><a href="../index.html" data-lesson="home"><span class="lesson-number">&bull;</span> Overview</a></li>
+      <li><a href="01-fundamentals.html" data-lesson="01"><span class="lesson-number">1</span> Fundamentals</a></li>
+      <li><a href="02-clarity-specificity.html" data-lesson="02"><span class="lesson-number">2</span> Clarity &amp; Specificity</a></li>
+      <li><a href="03-structured-prompts.html" data-lesson="03"><span class="lesson-number">3</span> Structured Prompts</a></li>
+      <li><a href="04-role-context.html" data-lesson="04"><span class="lesson-number">4</span> Role &amp; Context</a></li>
+      <li><a href="05-chain-of-thought.html" data-lesson="05"><span class="lesson-number">5</span> Chain of Thought</a></li>
+      <li><a href="06-few-shot-examples.html" data-lesson="06"><span class="lesson-number">6</span> Few-Shot Examples</a></li>
+      <li><a href="07-output-formatting.html" data-lesson="07"><span class="lesson-number">7</span> Output Formatting</a></li>
+      <li><a href="08-iteration-refinement.html" data-lesson="08"><span class="lesson-number">8</span> Iteration &amp; Refinement</a></li>
+      <li><a href="09-advanced-techniques.html" data-lesson="09"><span class="lesson-number">9</span> Advanced Techniques</a></li>
+      <li><a href="10-real-world-applications.html" data-lesson="10"><span class="lesson-number">10</span> Real-World Applications</a></li>
+    </ul>
+  </aside>
+
+  <main class="main-content">
+    <div class="lesson-progress"><div class="progress-fill"></div></div>
+    <div class="content-wrapper">
+      <article class="lesson-content">
+        <div class="lesson-header">
+          <div class="lesson-label">Lesson 3</div>
+          <h1>Structured Prompts</h1>
+          <p class="lesson-description">Learn how to organize complex prompts using XML tags, markdown formatting, and template patterns to dramatically improve the clarity and reliability of model responses.</p>
+        </div>
+
+        <!-- WHY STRUCTURE MATTERS -->
+        <h2>Why Structure Matters</h2>
+        <p>As your prompts grow beyond a few sentences, you will encounter a familiar problem: a wall of text that is difficult for anyone to parse &mdash; including the model. When instructions, context, examples, and data are all tangled together in a single paragraph, the model has to do extra work to figure out where one section ends and another begins. This guesswork leads to missed instructions, confused outputs, and inconsistent results.</p>
+        <p>Structure solves this problem in the same way it solves it for humans. Think about how much easier it is to follow a recipe that is broken into an ingredients list and numbered steps compared to one written as a dense paragraph. The information is identical, but the structured version dramatically reduces the chance of mistakes.</p>
+        <p>Structured prompts also provide practical engineering benefits. They are far easier to <strong>maintain</strong> because you can update one section without worrying about breaking another. They are easier to <strong>debug</strong> because you can isolate exactly which section is causing a problem. And they are easier to <strong>iterate on</strong> because you can swap out individual components &mdash; a new set of examples, a different output format &mdash; without rewriting the entire prompt from scratch.</p>
+        <p>The rest of this lesson introduces the three most important structuring strategies: XML tags, markdown formatting, and template patterns. By the end, you will be able to take any complex prompt and organize it into a form that is clear, modular, and reusable.</p>
+
+        <div class="callout callout-tip">
+          <div class="callout-title">Tip</div>
+          <p>A good rule of thumb: if your prompt is longer than 3&ndash;4 sentences, it probably benefits from explicit structure. The small upfront cost of organizing your prompt pays for itself many times over in output quality.</p>
+        </div>
+
+        <!-- XML TAGS AS DELIMITERS -->
+        <h2>XML Tags as Delimiters</h2>
+        <p>XML-style tags are one of the most effective ways to structure a prompt. They provide unambiguous boundaries between sections, they are self-documenting (the tag name tells you what the section contains), and large language models handle them extremely well.</p>
+        <p>The idea is simple: wrap each logical section of your prompt in a pair of descriptive tags. Common tag names include <code>&lt;instructions&gt;</code>, <code>&lt;context&gt;</code>, <code>&lt;examples&gt;</code>, <code>&lt;input&gt;</code>, and <code>&lt;output_format&gt;</code>, but you can invent any tag name that makes sense for your use case. The model does not need a predefined list &mdash; it understands the tags from their names and positions.</p>
+        <p>Here is a fully structured prompt that asks the model to summarize an article with specific requirements:</p>
+
+        <div class="code-block">
+          <div class="code-block-header">
+            <span class="label">Structured Prompt with XML Tags</span>
+            <button class="btn-copy">Copy</button>
+          </div>
+          <pre><code>&lt;instructions&gt;
+Summarize the article provided below. Follow these rules:
+1. Write exactly 3 bullet points.
+2. Each bullet should be one sentence, no longer than 25 words.
+3. Focus on facts and findings, not opinions.
+4. Use plain language accessible to a general audience.
+&lt;/instructions&gt;
+
+&lt;context&gt;
+This summary will be used in a weekly internal newsletter
+sent to non-technical employees at a healthcare company.
+&lt;/context&gt;
+
+&lt;output_format&gt;
+Return the summary as a markdown bulleted list. Do not
+include a title or any introductory text &mdash; start directly
+with the first bullet point.
+&lt;/output_format&gt;
+
+&lt;article&gt;
+{{ARTICLE_TEXT}}
+&lt;/article&gt;</code></pre>
+        </div>
+
+        <p>Notice how each section has a single, clear purpose. The model knows exactly what it should do (<code>&lt;instructions&gt;</code>), who the audience is (<code>&lt;context&gt;</code>), how to format the output (<code>&lt;output_format&gt;</code>), and where the raw material lives (<code>&lt;article&gt;</code>). There is no ambiguity about where the instructions end and the data begins.</p>
+
+        <div class="callout callout-note">
+          <div class="callout-title">Note</div>
+          <p>Claude particularly benefits from XML tags. Models like GPT also handle them well, though they may also work with markdown headers or JSON structure. If you are working across multiple model providers, XML tags are generally the safest cross-platform choice.</p>
+        </div>
+
+        <!-- MARKDOWN STRUCTURE -->
+        <h2>Markdown Structure</h2>
+        <p>Markdown is another excellent way to organize prompts, especially shorter or more conversational ones. Headers (<code>##</code>), bullet lists, numbered lists, and <strong>bold text</strong> all help the model understand the hierarchy and priority of your instructions.</p>
+        <p>Markdown works best when your prompt is relatively concise and does not need hard boundaries between sections. For example, a prompt with a few instructions and a short list of constraints is a natural fit for markdown. It feels lighter and more readable than XML for these simpler cases.</p>
+        <p>You can also <strong>combine markdown and XML tags</strong> in the same prompt. A common pattern is to use XML tags for the major structural divisions (instructions vs. data) and markdown formatting within each section for readability. For instance, you might wrap your instructions in <code>&lt;instructions&gt;</code> tags but use numbered lists and bold text inside them to organize individual rules.</p>
+        <p>The key insight is that structure is not an either-or choice. Use whatever combination makes your prompt easiest to read, maintain, and extend.</p>
+
+        <!-- SEPARATING INSTRUCTIONS FROM DATA -->
+        <h2>Separating Instructions from Data</h2>
+        <p>Of all the structuring principles in this lesson, this one is the most critical: <strong>always keep your instructions separate from user-supplied or variable data</strong>.</p>
+        <p>When instructions and data are mixed together, two problems arise. First, the model may confuse part of the data for an instruction (or vice versa), leading to incorrect outputs. Second, if the data contains adversarial content &mdash; deliberate attempts to override your instructions &mdash; the lack of clear boundaries makes it easier for those attempts to succeed. This is known as <strong>prompt injection</strong>.</p>
+        <p>Delimiters are your primary defense. You can use XML tags (<code>&lt;user_input&gt;...&lt;/user_input&gt;</code>), triple backticks (<code>```</code>), horizontal rules (<code>---</code>), or any other convention that creates an unambiguous boundary. The delimiter you choose matters less than the consistency with which you apply it.</p>
+        <p>Here is the pattern in action. In the comparison below, the unstructured version mixes the task description with the data, while the structured version clearly separates them:</p>
+
+        <div class="comparison">
+          <div class="comparison-side before">
+            <div class="comparison-label">Unstructured</div>
+            <pre>I need you to analyze the following product review and tell me the sentiment and key points. The review says: "This blender is amazing, it crushed ice perfectly and the motor is super quiet. However, the lid doesn't seal well and leaked twice. I'd still recommend it for smoothies but not for hot soups." Also make sure you format the output as JSON with keys for sentiment, key_pros, key_cons, and recommendation. Be concise and professional in tone.</pre>
+          </div>
+          <div class="comparison-side after">
+            <div class="comparison-label">Structured with XML Tags</div>
+            <pre>&lt;instructions&gt;
+Analyze the product review below.
+Determine the overall sentiment, extract
+key pros and cons, and note any
+recommendation the reviewer makes.
+
+Be concise and professional in tone.
+&lt;/instructions&gt;
+
+&lt;output_format&gt;
+Return valid JSON with these keys:
+- sentiment (string)
+- key_pros (array of strings)
+- key_cons (array of strings)
+- recommendation (string)
+&lt;/output_format&gt;
+
+&lt;review&gt;
+This blender is amazing, it crushed ice
+perfectly and the motor is super quiet.
+However, the lid doesn't seal well and
+leaked twice. I'd still recommend it for
+smoothies but not for hot soups.
+&lt;/review&gt;</pre>
+          </div>
+        </div>
+
+        <p>The structured version makes it impossible for the model to mistake part of the review text for an instruction. It also makes the prompt trivially easy to reuse: swap the content inside <code>&lt;review&gt;</code> and everything else stays the same.</p>
+
+        <!-- TEMPLATE PATTERNS -->
+        <h2>Template Patterns</h2>
+        <p>Once you have a well-structured prompt, the next logical step is to turn it into a <strong>reusable template</strong>. A template is simply a prompt with placeholders where variable data will be inserted at runtime. The most common convention is to use double curly braces: <code>{{VARIABLE_NAME}}</code>.</p>
+        <p>Templates bring several powerful benefits. <strong>Consistency</strong>: every invocation uses the same carefully crafted instructions, so you get predictable results across different inputs. <strong>Reusability</strong>: you write the prompt once and use it thousands of times. <strong>Testability</strong>: you can run the same template against a test suite of inputs to measure quality and catch regressions.</p>
+        <p>Here is an example of a general-purpose explanation template:</p>
+
+        <div class="code-block">
+          <div class="code-block-header">
+            <span class="label">Reusable Prompt Template</span>
+            <button class="btn-copy">Copy</button>
+          </div>
+          <pre><code>&lt;instructions&gt;
+Explain the topic below in a clear, engaging way that is
+appropriate for the target audience. Follow these rules:
+1. Start with a one-sentence definition.
+2. Provide a real-world analogy to build intuition.
+3. List 3 key facts or principles as numbered points.
+4. End with a brief "why it matters" statement.
+&lt;/instructions&gt;
+
+&lt;parameters&gt;
+Topic: {{TOPIC}}
+Audience: {{AUDIENCE}}
+Tone: {{TONE}}
+Max length: {{MAX_WORDS}} words
+&lt;/parameters&gt;
+
+&lt;constraints&gt;
+- Do not use jargon unless you define it immediately.
+- Do not include disclaimers or meta-commentary.
+- If the topic is controversial, present balanced perspectives.
+&lt;/constraints&gt;</code></pre>
+        </div>
+
+        <p>To use this template, you simply replace the placeholders with real values. For instance, <code>{{TOPIC}}</code> becomes "quantum computing," <code>{{AUDIENCE}}</code> becomes "high school students," <code>{{TONE}}</code> becomes "friendly and curious," and <code>{{MAX_WORDS}}</code> becomes "200." The template enforces structure and quality while remaining flexible enough to cover a wide range of subjects.</p>
+        <p>In production systems, templates are typically stored as files or database records and populated programmatically. But even if you are working interactively, keeping a personal library of prompt templates for tasks you do frequently &mdash; writing emails, analyzing data, generating code &mdash; is one of the highest-leverage habits you can develop.</p>
+
+        <div class="callout callout-warning">
+          <div class="callout-title">Warning</div>
+          <p>Always sanitize user-supplied data before inserting it into a template. If a user's input contains text that looks like XML tags or instructions, it could interfere with your prompt structure. Wrapping user data inside clearly labeled tags (like <code>&lt;user_input&gt;</code>) and instructing the model to treat that section as raw data is your first line of defense.</p>
+        </div>
+
+        <!-- PUTTING IT ALL TOGETHER -->
+        <h2>Putting It All Together</h2>
+        <p>Let us recap the key principles from this lesson:</p>
+        <ul>
+          <li><strong>Use XML tags</strong> to create clear, named boundaries between sections of your prompt. This is the single most impactful structuring technique.</li>
+          <li><strong>Use markdown</strong> for internal formatting within sections &mdash; numbered steps, bullet points, bold emphasis &mdash; to improve readability.</li>
+          <li><strong>Separate instructions from data</strong> with explicit delimiters so the model never confuses one for the other.</li>
+          <li><strong>Build templates</strong> with <code>{{PLACEHOLDER}}</code> variables to create reusable, testable, consistent prompts.</li>
+        </ul>
+        <p>These techniques are not just about making prompts "look nice." They directly improve output quality by reducing ambiguity, and they make your prompt engineering workflow faster and more reliable over time. As you move into later lessons on role-setting, chain-of-thought reasoning, and few-shot examples, you will use these structural foundations constantly.</p>
+
+        <!-- QUIZ -->
+        <div class="quiz" data-answer="c">
+          <h4>Knowledge Check</h4>
+          <p>Which delimiter strategy best prevents the model from confusing your instructions with the input data it should process?</p>
+          <ul class="quiz-options">
+            <li class="quiz-option">
+              <label><input type="radio" name="quiz1" value="a"> Using bold text to highlight the instructions</label>
+            </li>
+            <li class="quiz-option">
+              <label><input type="radio" name="quiz1" value="b"> Placing the data at the very end of the prompt with no delimiter</label>
+            </li>
+            <li class="quiz-option">
+              <label><input type="radio" name="quiz1" value="c"> Wrapping the input data in clearly labeled XML tags</label>
+            </li>
+            <li class="quiz-option">
+              <label><input type="radio" name="quiz1" value="d"> Writing instructions in uppercase letters</label>
+            </li>
+          </ul>
+          <div class="quiz-feedback" data-correct="Correct! Wrapping input data in labeled XML tags (like &lt;user_input&gt; or &lt;review&gt;) creates an unambiguous boundary that the model can reliably distinguish from your instructions. This is also your first line of defense against prompt injection."></div>
+          <div class="quiz-feedback" data-incorrect="Not quite. While some of these may provide mild visual hints, only explicitly labeled XML tags create a reliable, unambiguous boundary between your instructions and the data. Try again!"></div>
+        </div>
+
+        <!-- EXERCISE -->
+        <div class="exercise">
+          <div class="exercise-header">
+            <h3>Exercise: Restructure a Messy Prompt</h3>
+            <p>The following prompt is written as a wall of unstructured text. Your task is to reorganize it using XML tags so that the instructions, output format, and input data are clearly separated. Keep the same requirements &mdash; just restructure them.</p>
+          </div>
+          <div class="exercise-body">
+            <p><strong>Original messy prompt:</strong></p>
+            <pre style="white-space: pre-wrap; padding: 1rem; border-radius: 6px; background: var(--bg-secondary); margin-bottom: 1rem;">Analyze this product review and figure out if the sentiment is positive negative or mixed also pull out the main things the reviewer liked and didn't like and format your response as JSON with keys for sentiment, pros, cons, and a one-sentence summary also the review is: "I bought this standing desk three months ago and overall I love it. The height adjustment is smooth and the motor is whisper quiet. Build quality feels premium and it has plenty of surface area for two monitors and a laptop. My only complaints are that the cable management tray is too small and the instruction manual was confusing so assembly took over two hours. But once it was set up the desk has been rock solid. Highly recommend for anyone working from home." Make sure to be objective and concise and return valid JSON only with no extra text.</pre>
+            <p><strong>Rewrite the prompt below using XML tags:</strong></p>
+            <textarea class="exercise-area" id="exercise-restructure" placeholder="Write your restructured prompt here using XML tags like &lt;instructions&gt;, &lt;output_format&gt;, and &lt;review&gt; to separate each section..."></textarea>
+          </div>
+          <div class="exercise-hint">
+            <button class="btn-hint">Show Hint</button>
+            <div class="hint-content">
+              <p>Start by identifying the three types of content in the messy prompt:</p>
+              <ol>
+                <li><strong>Instructions</strong> &mdash; what the model should do (analyze sentiment, extract pros/cons, be objective)</li>
+                <li><strong>Output format</strong> &mdash; how the response should look (JSON with specific keys, no extra text)</li>
+                <li><strong>Data</strong> &mdash; the actual review text to analyze</li>
+              </ol>
+              <p>Wrap each type in its own XML tag. A good set of tag names would be <code>&lt;instructions&gt;</code>, <code>&lt;output_format&gt;</code>, and <code>&lt;review&gt;</code>.</p>
+            </div>
+          </div>
+          <div class="exercise-sample">
+            <button class="btn-sample">Show Sample Answer</button>
+            <div class="sample-content">
+              <pre><code>&lt;instructions&gt;
+Analyze the product review provided below. Perform the
+following tasks:
+1. Determine the overall sentiment (positive, negative,
+   or mixed).
+2. Extract the main things the reviewer liked.
+3. Extract the main things the reviewer disliked.
+4. Write a one-sentence summary of the review.
+
+Be objective and concise in your analysis.
+&lt;/instructions&gt;
+
+&lt;output_format&gt;
+Return valid JSON only, with no additional text or
+commentary. Use the following keys:
+- "sentiment": a string ("positive", "negative", or "mixed")
+- "pros": an array of short strings
+- "cons": an array of short strings
+- "summary": a single sentence string
+&lt;/output_format&gt;
+
+&lt;review&gt;
+I bought this standing desk three months ago and overall
+I love it. The height adjustment is smooth and the motor
+is whisper quiet. Build quality feels premium and it has
+plenty of surface area for two monitors and a laptop. My
+only complaints are that the cable management tray is too
+small and the instruction manual was confusing so assembly
+took over two hours. But once it was set up the desk has
+been rock solid. Highly recommend for anyone working from
+home.
+&lt;/review&gt;</code></pre>
+            </div>
+          </div>
+        </div>
+
+        <div class="lesson-nav">
+          <a href="02-clarity-specificity.html" class="nav-prev">&larr; Previous: Clarity &amp; Specificity</a>
+          <button class="btn-complete" data-lesson="03">Mark Complete</button>
+          <a href="04-role-context.html" class="nav-next">Next: Role &amp; Context &rarr;</a>
+        </div>
+      </article>
+    </div>
+  </main>
+  <script src="../js/main.js"></script>
+</body>
+</html>

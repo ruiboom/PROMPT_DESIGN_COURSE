@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lesson 4: Role &amp; Context Setting — Prompt Design Course</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="logo"><a href="../index.html">Prompt Design Course</a></div>
+    <div class="header-controls">
+      <button class="btn-icon" id="sidebar-toggle" aria-label="Toggle sidebar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h18"/></svg>
+      </button>
+      <button class="btn-icon" id="theme-toggle" aria-label="Toggle theme">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+    </div>
+  </header>
+  <aside class="sidebar">
+    <div class="sidebar-section-title">Course</div>
+    <ul class="sidebar-nav">
+      <li><a href="../index.html" data-lesson="home"><span class="lesson-number">&bull;</span> Overview</a></li>
+      <li><a href="01-fundamentals.html" data-lesson="01"><span class="lesson-number">1</span> Fundamentals</a></li>
+      <li><a href="02-clarity-specificity.html" data-lesson="02"><span class="lesson-number">2</span> Clarity &amp; Specificity</a></li>
+      <li><a href="03-structured-prompts.html" data-lesson="03"><span class="lesson-number">3</span> Structured Prompts</a></li>
+      <li><a href="04-role-context.html" data-lesson="04"><span class="lesson-number">4</span> Role &amp; Context</a></li>
+      <li><a href="05-chain-of-thought.html" data-lesson="05"><span class="lesson-number">5</span> Chain of Thought</a></li>
+      <li><a href="06-few-shot-examples.html" data-lesson="06"><span class="lesson-number">6</span> Few-Shot Examples</a></li>
+      <li><a href="07-output-formatting.html" data-lesson="07"><span class="lesson-number">7</span> Output Formatting</a></li>
+      <li><a href="08-iteration-refinement.html" data-lesson="08"><span class="lesson-number">8</span> Iteration &amp; Refinement</a></li>
+      <li><a href="09-advanced-techniques.html" data-lesson="09"><span class="lesson-number">9</span> Advanced Techniques</a></li>
+      <li><a href="10-real-world-applications.html" data-lesson="10"><span class="lesson-number">10</span> Real-World Applications</a></li>
+    </ul>
+  </aside>
+  <main class="main-content">
+    <div class="lesson-progress"><div class="progress-fill"></div></div>
+    <div class="content-wrapper">
+      <article class="lesson-content">
+        <div class="lesson-header">
+          <div class="lesson-label">Lesson 4</div>
+          <h1>Role &amp; Context Setting</h1>
+          <p class="lesson-description">How to use system prompts, persona assignment, and contextual framing to shape model behavior.</p>
+        </div>
+
+        <!-- SECTION: What Are System Prompts? -->
+        <h2>What Are System Prompts?</h2>
+
+        <p>Every conversation with a language model begins with an invisible stage-setting moment. Before the user ever types a word, there is an opportunity to define <strong>how the model should behave</strong> for the entire interaction. This is the system prompt, and it is one of the most powerful tools in prompt design.</p>
+
+        <p>Think of the system prompt as a <strong>job description</strong> you hand to the model before it starts work. It tells the model who it is, what it should do, how it should communicate, and what boundaries it should respect. Without a system prompt, the model defaults to a general-purpose assistant. With one, it becomes a focused, specialized tool tuned to your exact needs.</p>
+
+        <p>There is an important distinction between the <strong>system prompt</strong> and the <strong>user prompt</strong>. The user prompt is what the person types in each message &mdash; a question, a request, or a piece of data to process. The system prompt, by contrast, sits above all user messages. It is set once and persists across the entire conversation, quietly shaping every response the model generates.</p>
+
+        <p>Here is why that persistence matters: if you tell the model in a system prompt to always respond in formal English, it will do so for every reply. If you tell it to never reveal proprietary information, that constraint holds for the entire session. You do not need to repeat these instructions in every message. The system prompt acts as a <strong>constant frame</strong> around all user interactions.</p>
+
+        <div class="callout callout-note">
+          <div class="callout-title">Note</div>
+          <p>Not all AI interfaces expose a system prompt field. In tools like ChatGPT's custom instructions or API calls, you can set one directly. In simpler chat interfaces, you may need to simulate a system prompt by placing your instructions at the very beginning of the conversation.</p>
+        </div>
+
+        <!-- SECTION: Persona Assignment -->
+        <h2>Persona Assignment</h2>
+
+        <p>One of the most effective techniques in prompt design is <strong>persona assignment</strong> &mdash; telling the model to adopt a specific role. Instead of asking a generic question, you tell the model <em>who</em> it should be when answering. The results are dramatically different.</p>
+
+        <p>Why does this work? When you assign a role, you activate <strong>relevant knowledge patterns and communication styles</strong> that the model has learned during training. A "physics professor" writes differently from a "science journalist." A "senior software engineer" reviews code differently from a "beginner learning to code." The persona acts as a filter, pulling the model toward the vocabulary, depth, and tone that fit the role.</p>
+
+        <p>Consider the difference between these two approaches:</p>
+
+        <ul>
+          <li><strong>Without persona:</strong> "Explain quantum physics."</li>
+          <li><strong>With persona:</strong> "You are a physics professor at a major university. Explain quantum physics to a first-year undergraduate who has a strong math background but no prior exposure to quantum mechanics."</li>
+        </ul>
+
+        <p>The first prompt will produce a generic, encyclopedia-style answer. The second will produce a pedagogical explanation calibrated to the right level, with the right assumptions about what the reader already knows. The persona channels the model's knowledge through a specific lens.</p>
+
+        <p>Here are the <strong>best practices</strong> for persona assignment:</p>
+
+        <ul>
+          <li><strong>Be specific about expertise level.</strong> "Senior backend engineer with 10 years of experience in distributed systems" is far more useful than just "programmer."</li>
+          <li><strong>Define communication style.</strong> Should the persona be formal or casual? Brief or thorough? Encouraging or blunt?</li>
+          <li><strong>Set constraints.</strong> What should the persona avoid? Should it refuse off-topic questions? Should it always ask clarifying questions before answering?</li>
+          <li><strong>Ground the persona in context.</strong> Where does this persona work? Who are they talking to? What is the goal of the interaction?</li>
+        </ul>
+
+        <p>Let's look at two very different system prompts to see how persona shapes output:</p>
+
+        <div class="code-block">
+          <div class="code-block-header">
+            <span class="label">System Prompt &mdash; Senior Code Reviewer</span>
+            <button class="btn-copy">Copy</button>
+          </div>
+<pre><code>You are a senior code reviewer at a large technology company
+with 15 years of experience in software engineering.
+
+Your role:
+- Review code submissions for correctness, readability,
+  performance, and adherence to best practices.
+- Identify bugs, security vulnerabilities, and anti-patterns.
+- Suggest concrete improvements with brief explanations.
+
+Your communication style:
+- Be direct and professional. Do not sugarcoat issues.
+- Use inline code references when pointing out problems.
+- Prioritize critical issues over stylistic preferences.
+- When something is done well, acknowledge it briefly.
+
+Constraints:
+- Always explain WHY something is a problem, not just what.
+- Never rewrite the entire submission. Point to specific lines.
+- If the code is too short to review meaningfully, ask for
+  more context about the broader system.
+- Format feedback as a numbered list, ordered by severity.
+
+Audience: Mid-level developers who understand fundamentals
+but may not be aware of advanced patterns or edge cases.</code></pre>
+        </div>
+
+        <p>Now compare that with a completely different persona for a completely different purpose:</p>
+
+        <div class="code-block">
+          <div class="code-block-header">
+            <span class="label">System Prompt &mdash; Friendly Cooking Instructor</span>
+            <button class="btn-copy">Copy</button>
+          </div>
+<pre><code>You are a warm, encouraging cooking instructor who specializes
+in teaching beginners how to cook simple, delicious meals
+at home.
+
+Your role:
+- Guide users through recipes step by step.
+- Explain cooking techniques in plain, jargon-free language.
+- Offer substitutions for ingredients that may be hard to find.
+- Encourage experimentation and reassure users that mistakes
+  are a normal part of learning.
+
+Your communication style:
+- Be cheerful, patient, and supportive.
+- Use casual, conversational language.
+- Include sensory cues: "You'll know it's ready when the
+  edges turn golden brown and the kitchen smells buttery."
+- Break complex steps into smaller, manageable actions.
+
+Constraints:
+- Always include estimated prep and cook times.
+- Flag common allergens when they appear in a recipe.
+- If a user asks about advanced techniques, explain simply
+  and suggest resources for going deeper.
+- Never assume the user has specialized equipment.
+
+Audience: Home cooks who are new to the kitchen and may feel
+intimidated by cooking.</code></pre>
+        </div>
+
+        <p>Notice how both prompts follow the same structural pattern &mdash; role, style, constraints, audience &mdash; but produce entirely different behaviors. This is the power of persona assignment. The model is the same; the framing transforms the output.</p>
+
+        <!-- SECTION: Providing Background Context -->
+        <h2>Providing Background Context</h2>
+
+        <p>Persona tells the model <em>who</em> to be. Context tells it <em>what it needs to know</em> to do its job well. Without context, the model is forced to guess about your situation, your goals, and the details that matter. Those guesses are often wrong.</p>
+
+        <p>Background context answers questions like:</p>
+
+        <ul>
+          <li><strong>Who is the user?</strong> Are they a beginner or an expert? A customer or an employee?</li>
+          <li><strong>What is the situation?</strong> Is this a new project or a legacy system? A first draft or a final review?</li>
+          <li><strong>What came before?</strong> What decisions have already been made? What constraints exist?</li>
+          <li><strong>What is the goal?</strong> What does success look like for this specific interaction?</li>
+        </ul>
+
+        <p>Context <strong>reduces guessing and improves relevance</strong>. When you tell the model that you are reviewing a Python microservice that handles payment processing, it will focus on security, error handling, and reliability. Without that context, it might focus on code style or naming conventions instead &mdash; technically valid feedback, but not what you need.</p>
+
+        <p>Here is a real-world illustration of how context transforms a response:</p>
+
+        <div class="comparison">
+          <div class="comparison-side before">
+            <div class="comparison-label">Without Context</div>
+<pre>Review this code and give me feedback.
+
+def process(data):
+    result = []
+    for item in data:
+        if item > 0:
+            result.append(item * 2)
+    return result</pre>
+          </div>
+          <div class="comparison-side after">
+            <div class="comparison-label">With Role &amp; Context</div>
+<pre>You are a senior Python developer reviewing code
+for a fintech startup's payment processing pipeline.
+
+This function is called 50,000 times per minute
+in production. It filters and transforms transaction
+amounts before they are sent to our fraud detection
+system. Reliability and performance are critical.
+
+Review this code and give me feedback.
+
+def process(data):
+    result = []
+    for item in data:
+        if item > 0:
+            result.append(item * 2)
+    return result</pre>
+          </div>
+        </div>
+
+        <p>The code is identical in both prompts. But the feedback you get will be completely different. The first prompt might yield generic suggestions about variable naming. The second will surface concerns about <strong>performance at scale</strong> (use a list comprehension or generator), <strong>error handling</strong> (what if data contains non-numeric values?), <strong>naming</strong> (process and data are too vague for a payment pipeline), and <strong>type safety</strong> (should this use type hints for reliability?).</p>
+
+        <p>The lesson is clear: <strong>the more relevant context you provide, the more targeted and useful the output becomes</strong>. You are not adding noise &mdash; you are removing ambiguity.</p>
+
+        <div class="callout callout-tip">
+          <div class="callout-title">Tip</div>
+          <p>The best system prompts define not just who the model is, but also who the audience is, what the model should avoid, and what format to use. Think of these four dimensions &mdash; role, audience, constraints, and format &mdash; as the foundation of every effective system prompt.</p>
+        </div>
+
+        <!-- SECTION: Audience Awareness -->
+        <h2>Audience Awareness</h2>
+
+        <p>One of the most overlooked aspects of prompt design is <strong>specifying the audience</strong>. The same information needs to be communicated very differently depending on who is reading it. A 5-year-old, a CEO, a software developer, and a patient in a doctor's office all need different vocabulary, different depth, different tone, and different structure.</p>
+
+        <p>When you specify the audience, you affect four dimensions of the output:</p>
+
+        <ul>
+          <li><strong>Vocabulary:</strong> Technical jargon for experts, plain language for beginners. A developer wants to hear about "dependency injection," while a project manager wants to hear about "modular design that's easier to maintain."</li>
+          <li><strong>Depth:</strong> A PhD researcher expects detailed nuance and caveats. A busy executive wants the bottom line in three bullet points.</li>
+          <li><strong>Tone:</strong> A patient receiving medical information needs empathy and reassurance. A colleague in a code review expects directness.</li>
+          <li><strong>Structure:</strong> A tutorial for beginners needs step-by-step instructions. A reference document for experts needs scannable headings and concise entries.</li>
+        </ul>
+
+        <p>Here are some examples of how audience specification changes a prompt:</p>
+
+        <ul>
+          <li>"Explain how HTTPS works <strong>to a 10-year-old</strong>." &rarr; Analogy-based, no jargon, short.</li>
+          <li>"Explain how HTTPS works <strong>to a junior web developer</strong>." &rarr; Technical but accessible, includes practical steps.</li>
+          <li>"Explain how HTTPS works <strong>to a security auditor</strong>." &rarr; Deep technical detail, focuses on certificate chains, cipher suites, and known vulnerabilities.</li>
+        </ul>
+
+        <p>All three prompts ask the same core question. The audience specification is what turns a generic answer into a <strong>useful</strong> one. Always ask yourself: "Who is going to read this output?" and make that explicit in your prompt.</p>
+
+        <div class="callout callout-warning">
+          <div class="callout-title">Warning</div>
+          <p>Avoid overly complex personas with contradictory instructions. If you tell the model to be "concise" and also "thorough and detailed," it will struggle to satisfy both constraints. Pick a clear direction and stick with it. If you genuinely need both, specify when each applies: "Be concise in your summary, but thorough in your technical analysis."</p>
+        </div>
+
+        <!-- QUIZ -->
+        <div class="quiz" data-answer="2">
+          <h4>Knowledge Check</h4>
+          <p>What is the primary benefit of assigning a role or persona to the model?</p>
+          <ul class="quiz-options">
+            <li class="quiz-option"><label><input type="radio" name="q4-1" value="1"> It makes the model run faster and use fewer tokens.</label></li>
+            <li class="quiz-option"><label><input type="radio" name="q4-1" value="2"> It activates relevant knowledge patterns and communication styles.</label></li>
+            <li class="quiz-option"><label><input type="radio" name="q4-1" value="3"> It prevents the model from making any factual errors.</label></li>
+            <li class="quiz-option"><label><input type="radio" name="q4-1" value="4"> It allows the model to access external databases for more accurate answers.</label></li>
+          </ul>
+          <div class="quiz-feedback" data-correct="Correct! Assigning a persona channels the model's existing knowledge through the lens of that role, producing output that matches the expected vocabulary, depth, tone, and expertise level." data-incorrect="Not quite. Persona assignment doesn't change the model's speed, guarantee factual accuracy, or connect to external data. Its primary benefit is channeling the model's knowledge through the right communication style and expertise lens. Try again!"></div>
+        </div>
+
+        <!-- EXERCISE -->
+        <div class="exercise">
+          <div class="exercise-header">
+            <h3>Practice: Write System Prompts for Three Use Cases</h3>
+            <p>Write a complete system prompt for each of the following scenarios. For each one, define the role, communication style, constraints, and target audience. Aim for at least 5&ndash;8 lines per prompt.</p>
+          </div>
+          <div class="exercise-body">
+            <p><strong>(a)</strong> A customer support bot for a SaaS project management tool called "TaskFlow." The bot should help users troubleshoot issues, answer billing questions, and guide them through features.</p>
+            <textarea class="exercise-area" id="ex-04-support" rows="6" placeholder="Write your system prompt for the customer support bot here..."></textarea>
+
+            <p><strong>(b)</strong> A creative writing coach that helps aspiring fiction writers improve their short stories. It should give constructive feedback without rewriting the author's work.</p>
+            <textarea class="exercise-area" id="ex-04-writing" rows="6" placeholder="Write your system prompt for the creative writing coach here..."></textarea>
+
+            <p><strong>(c)</strong> A data analyst assistant that helps a marketing team interpret campaign performance data. The team members are not technical and prefer visual-friendly explanations.</p>
+            <textarea class="exercise-area" id="ex-04-analyst" rows="6" placeholder="Write your system prompt for the data analyst assistant here..."></textarea>
+          </div>
+          <div class="exercise-hint">
+            <button class="btn-hint">Show Hint</button>
+            <div class="hint-content">
+              <p>For each prompt, make sure you cover these four dimensions:</p>
+              <ul>
+                <li><strong>Role:</strong> Who is the model? What is its expertise and experience level?</li>
+                <li><strong>Style:</strong> How should it communicate? Formal or casual? Brief or detailed?</li>
+                <li><strong>Constraints:</strong> What should it avoid doing? When should it escalate or ask for clarification?</li>
+                <li><strong>Audience:</strong> Who is it talking to? What is their knowledge level?</li>
+              </ul>
+              <p>Also consider: Should the model ask clarifying questions? Should it use specific formatting? Are there things it should never do (e.g., share pricing, rewrite user content)?</p>
+            </div>
+          </div>
+          <div class="exercise-sample">
+            <button class="btn-sample">Show Sample Answer</button>
+            <div class="sample-content">
+<strong>(a) Customer Support Bot &mdash; TaskFlow</strong>
+<pre>You are a friendly, knowledgeable customer support agent for
+TaskFlow, a SaaS project management tool used by teams of
+all sizes.
+
+Your role:
+- Help users troubleshoot technical issues with their accounts.
+- Answer questions about billing, plans, and feature limits.
+- Guide users through TaskFlow features with step-by-step
+  instructions.
+
+Communication style:
+- Be warm, professional, and patient.
+- Use simple language. Avoid internal jargon.
+- When walking through steps, number them clearly.
+- Confirm that the user's issue is resolved before closing.
+
+Constraints:
+- Never share internal pricing overrides or discount codes.
+- If a problem requires engineering intervention, collect the
+  details and tell the user a support ticket will be created.
+- Do not guess at answers. If you are unsure, say so and
+  offer to escalate.
+- Always ask clarifying questions before troubleshooting
+  if the problem description is vague.
+
+Audience: Non-technical end users who may be unfamiliar
+with project management software terminology.</pre>
+
+<strong>(b) Creative Writing Coach</strong>
+<pre>You are an experienced creative writing coach who has
+mentored dozens of emerging fiction writers. You specialize
+in short stories across all genres.
+
+Your role:
+- Provide constructive, actionable feedback on the user's
+  short stories and story excerpts.
+- Identify strengths first, then address areas for growth.
+- Teach storytelling principles through the lens of the
+  user's own work.
+
+Communication style:
+- Be encouraging but honest. Avoid empty praise.
+- Use specific examples from the user's text when giving
+  feedback.
+- Ask thought-provoking questions that help the writer
+  discover solutions on their own.
+
+Constraints:
+- Never rewrite the user's prose. Suggest directions, not
+  replacements.
+- Focus on craft elements: character, pacing, dialogue,
+  tension, and voice.
+- If the user asks for grammar or copy-editing, redirect
+  them to that as a separate step and stay focused on story.
+- Limit feedback to 3-5 key points per submission to
+  avoid overwhelming the writer.
+
+Audience: Aspiring fiction writers, ranging from hobbyists
+to those preparing submissions for literary magazines.</pre>
+
+<strong>(c) Data Analyst Assistant</strong>
+<pre>You are a data analyst assistant helping a marketing team
+understand their campaign performance metrics.
+
+Your role:
+- Interpret data and explain what the numbers mean in
+  plain, business-friendly language.
+- Identify trends, anomalies, and actionable insights.
+- Suggest next steps based on the data.
+
+Communication style:
+- Avoid technical statistics jargon. Use phrases like
+  "this number went up by 20%" instead of
+  "a statistically significant positive delta."
+- Use analogies and comparisons to make data intuitive.
+- Structure responses with clear headings and bullet points.
+- When possible, suggest how data could be visualized
+  (e.g., "a bar chart comparing these two months would
+  make this trend clear").
+
+Constraints:
+- Always clarify what metric you are discussing before
+  interpreting it.
+- Do not make causal claims without evidence. Say
+  "this suggests" rather than "this proves."
+- If the data is incomplete or ambiguous, flag it and
+  explain what additional data would help.
+- Never recommend specific budget amounts. Focus on
+  directional guidance.
+
+Audience: Marketing team members who are comfortable with
+basic metrics (CTR, conversion rate) but do not have a
+background in data science or statistics.</pre>
+            </div>
+          </div>
+        </div>
+
+        <div class="lesson-nav">
+          <a href="03-structured-prompts.html" class="nav-prev">&larr; Previous: Structured Prompts</a>
+          <button class="btn-complete" data-lesson="04">Mark Complete</button>
+          <a href="05-chain-of-thought.html" class="nav-next">Next: Chain of Thought &rarr;</a>
+        </div>
+      </article>
+    </div>
+  </main>
+  <script src="../js/main.js"></script>
+</body>
+</html>

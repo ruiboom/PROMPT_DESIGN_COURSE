@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Prompt Design Course</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="logo"><a href="index.html">Prompt Design Course</a></div>
+    <div class="header-controls">
+      <button class="btn-icon" id="sidebar-toggle" aria-label="Toggle sidebar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h18"/></svg>
+      </button>
+      <button class="btn-icon" id="theme-toggle" aria-label="Toggle theme">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="sidebar-section-title">Course</div>
+    <ul class="sidebar-nav">
+      <li><a href="index.html" data-lesson="home" class="active"><span class="lesson-number">&bull;</span> Overview</a></li>
+      <li><a href="lessons/01-fundamentals.html" data-lesson="01"><span class="lesson-number">1</span> Fundamentals</a></li>
+      <li><a href="lessons/02-clarity-specificity.html" data-lesson="02"><span class="lesson-number">2</span> Clarity &amp; Specificity</a></li>
+      <li><a href="lessons/03-structured-prompts.html" data-lesson="03"><span class="lesson-number">3</span> Structured Prompts</a></li>
+      <li><a href="lessons/04-role-context.html" data-lesson="04"><span class="lesson-number">4</span> Role &amp; Context</a></li>
+      <li><a href="lessons/05-chain-of-thought.html" data-lesson="05"><span class="lesson-number">5</span> Chain of Thought</a></li>
+      <li><a href="lessons/06-few-shot-examples.html" data-lesson="06"><span class="lesson-number">6</span> Few-Shot Examples</a></li>
+      <li><a href="lessons/07-output-formatting.html" data-lesson="07"><span class="lesson-number">7</span> Output Formatting</a></li>
+      <li><a href="lessons/08-iteration-refinement.html" data-lesson="08"><span class="lesson-number">8</span> Iteration &amp; Refinement</a></li>
+      <li><a href="lessons/09-advanced-techniques.html" data-lesson="09"><span class="lesson-number">9</span> Advanced Techniques</a></li>
+      <li><a href="lessons/10-real-world-applications.html" data-lesson="10"><span class="lesson-number">10</span> Real-World Applications</a></li>
+    </ul>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <div class="content-wrapper">
+
+      <!-- Hero -->
+      <section class="hero">
+        <h1>Master the Art of<br><span class="accent">Prompt Design</span></h1>
+        <p class="subtitle">A hands-on course that teaches you how to write effective prompts for large language models. Go from vague instructions to precise, powerful prompts that get the results you need.</p>
+        <a href="lessons/01-fundamentals.html" class="cta-btn">Start Learning &rarr;</a>
+        <div class="course-stats">
+          <div class="stat">
+            <div class="stat-value">10</div>
+            <div class="stat-label">Lessons</div>
+          </div>
+          <div class="stat">
+            <div class="stat-value">20+</div>
+            <div class="stat-label">Exercises</div>
+          </div>
+          <div class="stat">
+            <div class="stat-value" id="completed-count">0</div>
+            <div class="stat-label">Completed</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Lessons Grid -->
+      <section>
+        <h2 style="margin-bottom: 0.25rem;">Lessons</h2>
+        <p style="color: var(--color-text-secondary); margin-bottom: 0.5rem;">Work through each lesson in order, or jump to any topic.</p>
+
+        <div class="lessons-grid">
+          <a class="lesson-card" href="lessons/01-fundamentals.html" data-lesson="01">
+            <div class="card-number">Lesson 1</div>
+            <h3>Fundamentals of Prompt Design</h3>
+            <p>What is a prompt? How LLMs interpret instructions. The anatomy of an effective prompt.</p>
+            <div class="card-status">Not started</div>
+          </a>
+
+          <a class="lesson-card" href="lessons/02-clarity-specificity.html" data-lesson="02">
+            <div class="card-number">Lesson 2</div>
+            <h3>Clarity &amp; Specificity</h3>
+            <p>Why ambiguity kills results. Being explicit about format, length, and tone.</p>
+            <div class="card-status">Not started</div>
+          </a>
+
+          <a class="lesson-card" href="lessons/03-structured-prompts.html" data-lesson="03">
+            <div class="card-number">Lesson 3</div>
+            <h3>Structured Prompts</h3>
+            <p>Using XML tags, markdown, and delimiters to organize complex prompts.</p>
+            <div class="card-status">Not started</div>
+          </a>
+
+          <a class="lesson-card" href="lessons/04-role-context.html" data-lesson="04">
+            <div class="card-number">Lesson 4</div>
+            <h3>Role &amp; Context Setting</h3>
+            <p>System prompts, persona assignment, and providing background context.</p>
+            <div class="card-status">Not started</div>
+          </a>
+
+          <a class="lesson-card" href="lessons/05-chain-of-thought.html" data-lesson="05">
+            <div class="card-number">Lesson 5</div>
+            <h3>Chain-of-Thought Reasoning</h3>
+            <p>Encouraging step-by-step reasoning for better, more reliable answers.</p>
+            <div class="card-status">Not started</div>
+          </a>
+
+          <a class="lesson-card" href="lessons/06-few-shot-examples.html" data-lesson="06">
+            <div class="card-number">Lesson 6</div>
+            <h3>Few-Shot Examples</h3>
+            <p>Teaching by showing. How to choose and format examples effectively.</p>
+            <div class="card-status">Not started</div>
+          </a>
+
+          <a class="lesson-card" href="lessons/07-output-formatting.html" data-lesson="07">
+            <div class="card-number">Lesson 7</div>
+            <h3>Output Formatting</h3>
+            <p>Requesting JSON, tables, code, and other structured output formats.</p>
+            <div class="card-status">Not started</div>
+          </a>
+
+          <a class="lesson-card" href="lessons/08-iteration-refinement.html" data-lesson="08">
+            <div class="card-number">Lesson 8</div>
+            <h3>Iteration &amp; Refinement</h3>
+            <p>The feedback loop: prompt, evaluate, adjust. Diagnosing failure modes.</p>
+            <div class="card-status">Not started</div>
+          </a>
+
+          <a class="lesson-card" href="lessons/09-advanced-techniques.html" data-lesson="09">
+            <div class="card-number">Lesson 9</div>
+            <h3>Advanced Techniques</h3>
+            <p>Multi-turn strategies, prompt chaining, tool use, and guardrails.</p>
+            <div class="card-status">Not started</div>
+          </a>
+
+          <a class="lesson-card" href="lessons/10-real-world-applications.html" data-lesson="10">
+            <div class="card-number">Lesson 10</div>
+            <h3>Real-World Applications</h3>
+            <p>Build complete prompt systems for writing, code generation, and data tasks.</p>
+            <div class="card-status">Not started</div>
+          </a>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
